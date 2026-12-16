@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-ripo-v1",
+  "ontologyApiName": "comJunkawasakiRipo",
+  "ontologySha256": "73cc8215b4b95ee040f6811d02f2edd1ce4ac81dbce68cd1ba09999a21b88ebd",
+  "ontologyMetadataSha256": "6f5636689be10f4bebc7360d53d6fd42f91da670ac49e26de906c1d5fae4ada7",
+  "sdkTreeSha256": "5e75cd1a702ad07cbcfee79cd6d0dbc4b5c460a0487b7668e85de35f3b88abad",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c28cd38c8095c6381a547acea6198c0ea5b0f0ab76058833d9def68731e7211d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "12dbe6d81fb7d68fdfcdfb7aa84f8372aa1f2170447781412324b07447f82feb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d23c397f531b7bc4734c8c7639d5954d367385ba2be57fa8b83df0a71c328bf5"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveObservation.ts",
+      "sha256": "4a3ea5d8b9a81fc35e88b6ede85fd14ccc4582b828f6410c3f16825e9dfa70bb"
+    },
+    {
+      "path": "sdk/ontology/actions/establishCorrespondence.ts",
+      "sha256": "aad44d264228e457fdc5885ea5b7039ba4cfcaef605d0787e25a4550717edcf0"
+    },
+    {
+      "path": "sdk/ontology/actions/extractCandidate.ts",
+      "sha256": "2e8ed1488f05d32ae37792227e099a97540538ce9db5d8a82d13855491c2da92"
+    },
+    {
+      "path": "sdk/ontology/actions/renderLineageContour.ts",
+      "sha256": "9189414e4929dc56fbcd407757eaa64a0ae0e45f1bd383988086e3bc1d4b83f5"
+    },
+    {
+      "path": "sdk/ontology/actions/runValidation.ts",
+      "sha256": "ea52d95e75886654e35ceffe248f2bbf4cb9f6dd2443d9292e6448b8cfffcd13"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "60e626bb4a7f1d52bdb7aa9378d444f882d5579113a76dc7e738a8ff91a9f269"
+    },
+    {
+      "path": "sdk/ontology/objects/CandidateIndividual.ts",
+      "sha256": "424b1be335ddf4c14debc8dd2cdff94c3ce423a41a2264376f084f5355ddd7a5"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceCorrespondence.ts",
+      "sha256": "9e547052e1e6981e193787781e67d6fc505ff4695588ffba6ec6406a3e2844e5"
+    },
+    {
+      "path": "sdk/ontology/objects/LineageContour.ts",
+      "sha256": "2102d02f4878fb8e6c08b21b9d3310b6cd0b0c23fb1d5446fade3ab047a50910"
+    },
+    {
+      "path": "sdk/ontology/objects/ObservationRecord.ts",
+      "sha256": "2bd5b0282c0a67416b294e62bbc68e16afd956692d97a76be54e623f5fbf49fd"
+    },
+    {
+      "path": "sdk/ontology/objects/RelationalProcess.ts",
+      "sha256": "74d7e495a930702dd28401525fdaaa4ef9f4f482b9020fa2956c26ddfb76d081"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "e5fce7bcaab2788829210723a0fa7a63467c4812da2d42a37c9fced500ed81c1"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "0412d8a9a6ad05f9d937b7411e4adf1af704cf22e9dcb05a041ee8282fe4fac8"
+    },
+    {
+      "path": "sdk/ontology/objects/ValidationArtifact.ts",
+      "sha256": "a890d836187fd5c2655f4d2f27a873d940fe96f6a08cd89ae1c3c0f747afca3d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

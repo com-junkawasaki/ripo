@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/ripo
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.riporelationalontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/ripo")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1995)
+    (:md/sha256 "d4a89fd3fbd2daa02ecc1c397ae63a99adec0658686ecb7a4e71f5658f4aafb5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "DEFINITIONS.md")
+    (:md/role :doc)
+    (:md/bytes 10268)
+    (:md/sha256 "5f6e76022466b81377cebd759cc36ef424a30c2290aa07f9547b47bda700bcdd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8364)
+    (:md/sha256 "e6b2723bfb34f5573f57b26e75f2a9ccd6e75f681b44c9897c1b25d49d5d3bf2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/ALIGNMENT.md")
+    (:md/role :doc)
+    (:md/bytes 1751)
+    (:md/sha256 "cfa80a18d6466d14d436a174985efde78fa83aa10fd8be91e401ea86582f63ad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/AWAI-LIVE-20261031.md")
+    (:md/role :doc)
+    (:md/bytes 6807)
+    (:md/sha256 "32ff42588ea002f624e7a70f1b7fce0aa830194e52729c98a826ba68fc8b5d09"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/AWAI-MARKET-20261031.md")
+    (:md/role :doc)
+    (:md/bytes 15232)
+    (:md/sha256 "20c9facb1623475e9ba7eba66f22bffc0f8d1fc628bfbb92e8f7783a1a4de581"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/MODEL.md")
+    (:md/role :doc)
+    (:md/bytes 7134)
+    (:md/sha256 "fea442fb9b344df346ce382a2d08d0929ee2881c5035f4cb6946e6c7d57f69b4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/PROVENANCE.md")
+    (:md/role :doc)
+    (:md/bytes 2873)
+    (:md/sha256 "cdbef8038b226699263c239f131ef64a15867d9db85e7203ec8b51c3c98962e6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/REVIEW.md")
+    (:md/role :doc)
+    (:md/bytes 1956)
+    (:md/sha256 "f106565139ad5f992666f882773fb84f8318457809000b7fcd954313e1d1a6c4"))
+
+)
