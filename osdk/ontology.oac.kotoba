@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/ripo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.riporelationalontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/ripo")
+  (:iri-base "https://itonami.cloud/ns/ripo-relational-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :ripo-relational-ontology/RelationalProcess
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ripo-relational-ontology/entityId)
+    (:required [:ripo-relational-ontology/entityId :ripo-relational-ontology/processVersion :ripo-relational-ontology/tiePolicy :ripo-relational-ontology/contourField :ripo-relational-ontology/isActive :ripo-relational-ontology/lastExecution])
+    (:invariant "A CandidateIndividual must have correspondenceStrength >= 0.0 and individuationScore within [0.0, 1.0] to be classified as individuated.")
+    (:meaning "Defines the ontological criteria for when a candidate is considered individuated within the RIPO framework."))
+
+  (class :ripo-relational-ontology/ObservationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ripo-relational-ontology/entityId)
+    (:required [:ripo-relational-ontology/entityId :ripo-relational-ontology/observationSource :ripo-relational-ontology/observationTimestamp :ripo-relational-ontology/rawData :ripo-relational-ontology/confidenceScore :ripo-relational-ontology/isVerified])
+    (:invariant "Every EvidenceCorrespondence must reference at least one ObservationRecord and one CandidateIndividual with no circular provenance.")
+    (:meaning "Tracks the full lineage of evidence from source observations through correspondence to final candidate claims."))
+
+  (class :ripo-relational-ontology/CandidateIndividual
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ripo-relational-ontology/entityId)
+    (:required [:ripo-relational-ontology/entityId :ripo-relational-ontology/candidateLabel :ripo-relational-ontology/extractionMethod :ripo-relational-ontology/correspondenceStrength :ripo-relational-ontology/individuationScore :ripo-relational-ontology/discoveredAt])
+    (:invariant "When two candidates have equal correspondenceStrength, the tiePolicy field on the producing RelationalProcess must resolve to exactly one wi")
+    (:meaning "Enforces the deterministic tie-breaking policy defined in the finite Markov objective for resolving ambiguous candidates."))
+
+  (class :ripo-relational-ontology/EvidenceCorrespondence
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ripo-relational-ontology/entityId)
+    (:required [:ripo-relational-ontology/entityId :ripo-relational-ontology/correspondenceType :ripo-relational-ontology/evidenceQuality :ripo-relational-ontology/isReplicable :ripo-relational-ontology/establishedAt :ripo-relational-ontology/provenanceChain])
+    (:invariant "The inheritanceDepth of a LineageContour must equal the maximum path length from root candidate to leaf candidate in the tracked lineage.")
+    (:meaning "Ensures that lineage contours maintain temporal consistency and correct inheritance depth across candidate generations."))
+
+  (class :ripo-relational-ontology/LineageContour
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ripo-relational-ontology/entityId)
+    (:required [:ripo-relational-ontology/entityId :ripo-relational-ontology/contourDimension :ripo-relational-ontology/temporalResolution :ripo-relational-ontology/inheritanceDepth :ripo-relational-ontology/renderedAt :ripo-relational-ontology/isCanonical])
+    (:invariant "No property in CandidateIndividual, EvidenceCorrespondence, or LineageContour may contain assertion language implying real individuality, al")
+    (:meaning "Prevents any ontology artifact from asserting that candidates are real individuals, alive, conscious, or causally autonomous."))
+
+  (class :ripo-relational-ontology/ValidationArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ripo-relational-ontology/entityId)
+    (:required [:ripo-relational-ontology/entityId :ripo-relational-ontology/validationType :ripo-relational-ontology/passRate :ripo-relational-ontology/totalChecks :ripo-relational-ontology/completedAt :ripo-relational-ontology/hasFailures])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An artifact produced by validation processes including RDF validation, test results, and experiment outcomes."))
+
+  (relation :ripo-relational-ontology/producesCandidate
+    (:from :ripo-relational-ontology/RelationalProcess)
+    (:to :ripo-relational-ontology/CandidateIndividual)
+    (:foreign-key :ripo-relational-ontology/entityId))
+
+  (relation :ripo-relational-ontology/observesCandidate
+    (:from :ripo-relational-ontology/ObservationRecord)
+    (:to :ripo-relational-ontology/CandidateIndividual)
+    (:foreign-key :ripo-relational-ontology/entityId))
+
+  (relation :ripo-relational-ontology/supportsCorrespondence
+    (:from :ripo-relational-ontology/ObservationRecord)
+    (:to :ripo-relational-ontology/EvidenceCorrespondence)
+    (:foreign-key :ripo-relational-ontology/entityId))
+
+  (relation :ripo-relational-ontology/tracksLineage
+    (:from :ripo-relational-ontology/CandidateIndividual)
+    (:to :ripo-relational-ontology/LineageContour)
+    (:foreign-key :ripo-relational-ontology/entityId))
+
+  (relation :ripo-relational-ontology/validatesProcess
+    (:from :ripo-relational-ontology/ValidationArtifact)
+    (:to :ripo-relational-ontology/RelationalProcess)
+    (:foreign-key :ripo-relational-ontology/entityId))
+
+  (cross-relation :ripo-relational-ontology/ripoRelationalOntologyToRepositoryAnchor
+    (:from :ripo-relational-ontology/RelationalProcess)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ripo-relational-ontology/repositoryAnchorId))
+
+  (cross-relation :ripo-relational-ontology/ripoRelationalOntologyToCanonicalParent
+    (:from :ripo-relational-ontology/RelationalProcess)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ripo-relational-ontology/canonicalTargetId))
+
+  (action :ripo-relational-ontology/extract-candidate
+    (:target :ripo-relational-ontology/CandidateIndividual)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extract a new model-relative candidate individual from observation records using the relational process."))
+
+  (action :ripo-relational-ontology/establish-correspondence
+    (:target :ripo-relational-ontology/EvidenceCorrespondence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create an evidence-backed correspondence record linking observations to candidate individuals."))
+
+  (action :ripo-relational-ontology/render-lineage-contour
+    (:target :ripo-relational-ontology/LineageContour)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate or update a temporal contour field tracking lineage relationships across candidates."))
+
+  (action :ripo-relational-ontology/run-validation
+    (:target :ripo-relational-ontology/ValidationArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a validation suite (RDF, SHACL, test, or experiment) and produce a validation artifact."))
+
+  (action :ripo-relational-ontology/archive-observation
+    (:target :ripo-relational-ontology/ObservationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Archive a new observation record with source attribution and confidence scoring."))
+
+)
