@@ -29,6 +29,18 @@ node test_viewer.cjs
 
 The 16 recovered numeric tests and ten snapshot-interface tests exercise the model, probability conservation, permutation/weight-scale invariance, copy versus handoff, split/merge, missing observations and refusal of unsupported inputs. Fourteen additional market-study controls cover allocation, reserves, eligibility, decimal capacity boundaries and evidence boundaries (40 total). The DOM shim checks 720 scenario/time/scale/layout/width states and is not pixel/layout QA. All runtime computation, exports and the viewer operate without network access after dependency installation. Python is a scientific reference, not a Kotoba native qualification gate. No JVM/nbb path or CI workflow is included.
 
+## Registered research records (OSDK)
+
+`research/osdk-records/` registers the results above, and the Inc / 25-theory comparison of 2026-12-12, through the create actions of `osdk/`, reads each one back by id and writes [records.json](research/osdk-records/records.json) (344 objects). Unknown types stop the build; what is left out is counted with its reason. The theory scores are subjective hypotheses, and benchmarks B01–B20 have never been run, so they are recorded as `unmeasured`.
+
+```sh
+cd osdk && pnpm install --frozen-lockfile --ignore-workspace && pnpm run build-sdk && cd ..
+node --test research/osdk-records/records.test.mts
+node research/osdk-records/register.mts --check
+```
+
+The Awai VM check (`.awai/ci.json`) covers `osdk/` and these records only; the Python reproduction stays local.
+
 ## Supply snapshots
 
 ### Awai resource-matching study (JUN-727)
