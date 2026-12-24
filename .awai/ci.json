@@ -1,0 +1,15 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-node24:20261216",
+  "jobs": [
+    {
+      "id": "osdk",
+      "workdir": "osdk",
+      "install": ["pnpm install --frozen-lockfile --ignore-workspace"],
+      "steps": [
+        { "id": "osdk-check", "run": "pnpm run check", "timeoutSec": 900 },
+        { "id": "research-records", "run": "node --test ../research/osdk-records/records.test.mts && node ../research/osdk-records/register.mts --check" }
+      ]
+    }
+  ]
+}
