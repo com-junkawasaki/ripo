@@ -27,7 +27,7 @@ Inc Boundary, a physical interface, a statistical blanket, an authorization boun
 
 | Approach | What it could test | Status here |
 |---|---|---|
-| Degree-corrected/hierarchical SBM | Connection-generating roles/blocks and model selection | Planned; modularity is the implemented structural baseline, not an SBM substitute |
+| Stochastic block model | Connection-generating roles/blocks and model selection | A small Poisson version runs in the [comparison](COMPARISON.md); degree-corrected and hierarchical versions are planned |
 | Markov Stability | Retention/recurrence under a specified diffusion at multiple resolutions | Implemented finite fixed-time objective; no physical persistence claim |
 | Coherent sets | Finite-time material/state-space transport coherence | Planned; trajectory/transfer data needed |
 | Markov blanket | Conditional statistical separation of selected variables | Planned; no membrane, subjecthood or causal autonomy implied |
