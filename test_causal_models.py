@@ -39,7 +39,8 @@ class Simulator(unittest.TestCase):
         paper = {('mutual', A, B): (1 - made / .1) / .3, ('mutual', B, A): (1 - made / .1) / .3,
                  ('one_way', A, B): (1 - made / .1) / .3, ('one_way', B, A): 0,
                  ('supplied', A, B): 0, ('supplied', ENV, A): 1, ('common_cause', A, B): 0,
-                 ('resident', A, B): 0, ('open_mutual', A, B): (1 - (made + .1) / .2) / .3}
+                 ('resident', A, B): 0, ('open_mutual', A, B): (1 - (made + .1) / .2) / .3,
+                 ('open_mutual', B, A): (1 - (made + .1) / .2) / .3}
         for (system, source, target), value in paper.items():
             self.assertAlmostEqual(exact_effect(system, source, target), value, places=6, msg=system)
         for system in TRUTH:
