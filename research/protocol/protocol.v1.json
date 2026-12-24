@@ -1,0 +1,61 @@
+{
+  "schema": "ripo.study-protocol.v1",
+  "version": "1.0.0",
+  "fixed_on": "2026-12-25",
+  "status": "fixed before any comparison run; no result was used to choose a value",
+  "relation_types": {
+    "exchange": {"unit": "required", "within_window": "sum", "extraction": "allowed", "needs": []},
+    "similarity": {"unit": "1", "within_window": "single_value", "extraction": "allowed", "needs": []},
+    "correlation": {"unit": "1", "within_window": "single_value", "extraction": "allowed", "needs": []},
+    "causation": {"unit": "required", "within_window": "single_value", "extraction": "refused", "needs": ["intervention"]},
+    "authority": {"unit": "none", "within_window": "single_value", "extraction": "refused", "needs": ["granted_by"]}
+  },
+  "observation_fields": ["id", "source", "relation_type", "participants", "directed", "value", "unit", "valid_from", "valid_to", "recorded_at", "data_version"],
+  "time": {
+    "valid_unit": "s",
+    "windows_w": [1, 2, 4],
+    "primary_w": 1,
+    "step_t": "window index, floor(valid_from / w); an observation that crosses a window edge is refused",
+    "tau": "dimensionless diffusion resolution; never seconds",
+    "tau_grid": [0.1, 0.3, 1.0, 3.0, 10.0],
+    "primary_tau": 1.0
+  },
+  "synthetic": {
+    "nodes": 8,
+    "steps": 8,
+    "distribution": "poisson counts per undirected pair and window",
+    "expected_count_inside": 6.0,
+    "expected_count_between": 0.5,
+    "scenarios": ["stable", "replacement", "copy", "split_merge", "common_cause", "open_system", "bipartite_roles", "brief_contact", "no_structure"],
+    "missing_rate": [0.0, 0.1, 0.3],
+    "background_count": [0.0, 1.0, 3.0]
+  },
+  "split": {
+    "development_seeds": [0, 19],
+    "holdout_seeds": [1000, 1099],
+    "holdout_rule": "run once, after code and thresholds are committed; a rerun needs a new protocol version",
+    "prediction": "fit on steps 0..5, score steps 6..7",
+    "train_steps": 6
+  },
+  "metrics": {
+    "co_membership": "pair precision, pair recall, adjusted Rand index against the generating groups",
+    "boundary": "share of node pairs across a generated boundary that the method puts together",
+    "lineage": "false and missed links against the generating links; unresolved is counted apart",
+    "prediction": "mean Poisson log score per pair and step on held-out steps",
+    "cost": "wall seconds and peak bytes on one named machine"
+  },
+  "uncertainty": {
+    "weight_robustness": "agreement under a 5% change of the weights; not a probability",
+    "sampling": "agreement when observations are drawn again; describes sampling only",
+    "calibration": "needs repeated cases with a known outcome; otherwise reported as not measured",
+    "draws": 200
+  },
+  "decisions": {
+    "candidate": "one optimum, sampling agreement at least 0.8, and the no_structure control passes",
+    "unresolved": "tied optimum, missing step, sampling agreement below 0.8, or no relation observed",
+    "rejected": "finds groups in more than 5% of no_structure development runs, or predicts worse than one common rate",
+    "sampling_agreement_min": 0.8,
+    "false_group_rate_max": 0.05
+  },
+  "forbidden_result_fields": ["existence", "existence_score", "overall", "overall_score", "individual_probability"]
+}
