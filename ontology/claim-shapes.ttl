@@ -1,0 +1,29 @@
+@prefix ripo: <https://example.org/ripo/0.1#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ripo:ClaimShape a sh:NodeShape ; sh:targetClass ripo:Claim ;
+    sh:property [ sh:path rdf:subject ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdf:predicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:not [ sh:in ( owl:sameAs ) ] ] ;
+    sh:property [ sh:path rdf:object ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ripo:supportedBy ; sh:class ripo:Evidence ] .
+
+ripo:AssessmentShape a sh:NodeShape ; sh:targetClass ripo:Assessment ;
+    sh:property [ sh:path ripo:assesses ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ripo:Claim ] ;
+    sh:property [ sh:path ripo:assessmentStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "supported" "not_supported" "unresolved" ) ] ;
+    sh:property [ sh:path ripo:recordedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:pattern "(Z|[+]00:00)$" ] ;
+    sh:or ( [ sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ] ] ) ;
+    sh:sparql [ sh:message "A supported claim needs evidence." ;
+        sh:select """PREFIX ripo: <https://example.org/ripo/0.1#>
+          SELECT $this WHERE { $this ripo:assessmentStatus "supported" ; ripo:assesses ?claim .
+            FILTER NOT EXISTS { ?claim ripo:supportedBy ?evidence } }""" ] ;
+    sh:sparql [ sh:message "A revision is about the same claim and is recorded later." ;
+        sh:select """PREFIX ripo: <https://example.org/ripo/0.1#>
+          PREFIX prov: <http://www.w3.org/ns/prov#>
+          SELECT $this WHERE { $this prov:wasRevisionOf ?old ; ripo:assesses ?claim ; ripo:recordedAt ?now .
+            ?old ripo:assesses ?before ; ripo:recordedAt ?then .
+            FILTER (?claim != ?before || ?now <= ?then) }""" ] .

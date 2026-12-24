@@ -1,0 +1,27 @@
+@prefix b: <https://example.org/ripo/bridge/1#> .
+@prefix r1: <https://example.org/ripo/0.1#> .
+@prefix r2: <https://example.org/ripo-experimental/0.2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+
+<https://example.org/ripo/bridge/1> a owl:Ontology ;
+    rdfs:comment "Carries lineage records of 0.2 into claims of 0.1. It states no equivalence between the two and adds no axiom to BFO, CCO or PROV."@en .
+
+b:corresponds a owl:ObjectProperty ;
+    rdfs:comment "The predicate of a lineage claim: evidence links two hypotheses of adjacent steps. Not identity, not transitive, not symmetric. It occurs inside a claim and is never asserted by the bridge."@en .
+
+# Candidates are annotations: a reasoner draws nothing from them.
+b:candidate a owl:AnnotationProperty ;
+    rdfs:comment "A class of another ontology that may turn out to be a superclass. See docs/SEMANTICS.md for the reason and the test."@en .
+
+r2:ExtractionRun b:candidate obo:BFO_0000015 .
+r2:IndividuationHypothesis b:candidate cco:ont00000958 .
+r2:MembershipAssessment b:candidate cco:ont00000958 .
+r2:BoundaryRepresentation b:candidate cco:ont00000958 .
+r2:LineageAssertion b:candidate cco:ont00000958 .
+r1:InformationRecord b:candidate cco:ont00000958 .
+r1:RoleLabel b:candidate cco:ont00000958 .
+r1:ObservationProcess b:candidate obo:BFO_0000015 .

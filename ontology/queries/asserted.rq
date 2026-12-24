@@ -1,0 +1,5 @@
+# Is a claimed triple also asserted? A claim must not turn into a fact by being recorded.
+PREFIX ripo: <https://example.org/ripo/0.1#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?claim WHERE { ?claim rdf:subject ?s ; rdf:predicate ?p ; rdf:object ?o . ?s ?p ?o } ORDER BY ?claim

@@ -1,0 +1,7 @@
+# Which computation and which input stand behind a claim?
+PREFIX r2: <https://example.org/ripo-experimental/0.2#>
+PREFIX ripo: <https://example.org/ripo/0.1#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?claim ?run ?input ?version ?evidence WHERE { ?claim a ripo:Claim ; ripo:supportedBy ?e . ?e prov:value ?evidence ; prov:wasGeneratedBy ?run .
+  ?run r2:inputSHA256 ?input ; r2:algorithmVersion ?version } ORDER BY ?claim

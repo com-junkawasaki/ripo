@@ -1,0 +1,5 @@
+# Which claims has nobody assessed? Unknown is not the same as unsupported.
+PREFIX ripo: <https://example.org/ripo/0.1#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?claim WHERE { ?claim a ripo:Claim . FILTER NOT EXISTS { ?any ripo:assesses ?claim } } ORDER BY ?claim
