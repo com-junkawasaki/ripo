@@ -1,0 +1,6 @@
+# Which verdicts stand now? A revised one stays in the data and is not listed.
+PREFIX ripo: <https://example.org/ripo/0.1#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?claim ?status ?assessment WHERE { ?assessment ripo:assesses ?claim ; ripo:assessmentStatus ?status .
+  FILTER NOT EXISTS { ?later prov:wasRevisionOf ?assessment } } ORDER BY ?claim ?status

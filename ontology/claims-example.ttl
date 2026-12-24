@@ -1,0 +1,28 @@
+@prefix ripo: <https://example.org/ripo/0.1#> .
+@prefix ex: <https://example.org/ripo/claims/> .
+@prefix b: <https://example.org/ripo/bridge/1#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# Synthetic. Four claims about groups g1 to g4: settled, disputed, revised and not yet assessed.
+ex:reader1 a prov:Agent . ex:reader2 a prov:Agent .
+ex:log a ripo:Evidence . ex:photo a ripo:Evidence .
+
+ex:settled a ripo:Claim ; rdf:subject ex:g1 ; rdf:predicate b:corresponds ; rdf:object ex:g2 ; ripo:supportedBy ex:log .
+ex:s1 a ripo:Assessment ; ripo:assesses ex:settled ; ripo:assessmentStatus "supported" ;
+    prov:wasAttributedTo ex:reader1 ; ripo:recordedAt "2026-11-01T00:00:00Z"^^xsd:dateTime .
+
+ex:disputed a ripo:Claim ; rdf:subject ex:g1 ; rdf:predicate b:corresponds ; rdf:object ex:g3 ; ripo:supportedBy ex:photo .
+ex:d1 a ripo:Assessment ; ripo:assesses ex:disputed ; ripo:assessmentStatus "supported" ;
+    prov:wasAttributedTo ex:reader1 ; ripo:recordedAt "2026-11-01T00:00:00Z"^^xsd:dateTime .
+ex:d2 a ripo:Assessment ; ripo:assesses ex:disputed ; ripo:assessmentStatus "not_supported" ;
+    prov:wasAttributedTo ex:reader2 ; ripo:recordedAt "2026-11-02T00:00:00Z"^^xsd:dateTime .
+
+ex:revised a ripo:Claim ; rdf:subject ex:g2 ; rdf:predicate b:corresponds ; rdf:object ex:g3 ; ripo:supportedBy ex:log .
+ex:r1 a ripo:Assessment ; ripo:assesses ex:revised ; ripo:assessmentStatus "supported" ;
+    prov:wasAttributedTo ex:reader1 ; ripo:recordedAt "2026-11-01T00:00:00Z"^^xsd:dateTime .
+ex:r2 a ripo:Assessment ; ripo:assesses ex:revised ; ripo:assessmentStatus "unresolved" ; prov:wasRevisionOf ex:r1 ;
+    prov:wasAttributedTo ex:reader1 ; ripo:recordedAt "2026-11-03T00:00:00Z"^^xsd:dateTime .
+
+ex:open a ripo:Claim ; rdf:subject ex:g3 ; rdf:predicate b:corresponds ; rdf:object ex:g4 .

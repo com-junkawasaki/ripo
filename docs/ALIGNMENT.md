@@ -14,3 +14,5 @@ The illustrative article vocabulary (`https://example.org/ripo/0.1#`) and experi
 PROV reuse is a record-level choice, not a guarantee of authenticity. BFO/CCO candidate mappings remain prose annotations; there are no imports or equivalence axioms. A future alignment needs pinned artifacts, satisfiability/entailment regression tests and competency questions. SHACL validates only the selected recorded-data constraints.
 
 Primary references: [BFO artifacts](https://github.com/BFO-ontology/BFO-2020), [CCO](https://github.com/CommonCoreOntology/CommonCoreOntologies), [PROV-O](https://www.w3.org/TR/prov-o/), [SHACL 2017](https://www.w3.org/TR/2017/REC-shacl-20170720/).
+
+The conditions above were tried in 2026-12: see [SEMANTICS.md](SEMANTICS.md) for the bridge between the two vocabularies, pinned versions of PROV-O, BFO and CCO, and the links that lead to a contradiction.

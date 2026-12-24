@@ -1,0 +1,14 @@
+{
+ "note": "Files are fetched for the alignment check and are not copied into this repository.",
+ "files": {
+  "prov-o.ttl": {"what": "PROV-O, Recommendation version 2013-04-30", "revision": "http://www.w3.org/ns/prov-o-20130430",
+   "url": "https://www.w3.org/ns/prov-o", "accept": "text/turtle", "licence": "W3C document and software terms",
+   "sha256": "7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96"},
+  "bfo-core.ttl": {"what": "BFO 2020 core", "revision": "d8144f41c3c1c9ddee0b332c525dd58889e72d33",
+   "url": "https://raw.githubusercontent.com/BFO-ontology/BFO-2020/d8144f41c3c1c9ddee0b332c525dd58889e72d33/21838-2/owl/bfo-core.ttl", "licence": "CC-BY-4.0",
+   "sha256": "a7f0385eb859e707fa81bad532ff252427dc3490e3896a929332016fc53d9ece"},
+  "cco-information.ttl": {"what": "Common Core Ontologies 2.2, Information Entity Ontology, without its Geospatial and Time imports", "revision": "0bc7d33e1bc09fd4693366119ab4e03cb0340042",
+   "url": "https://raw.githubusercontent.com/CommonCoreOntology/CommonCoreOntologies/0bc7d33e1bc09fd4693366119ab4e03cb0340042/src/cco-iris/InformationEntityOntology.ttl", "licence": "BSD-3-Clause",
+   "sha256": "294f81969d05af6d941625e08636d7f1289a1e36908aae22ca48d6176417571b"}
+ }
+}

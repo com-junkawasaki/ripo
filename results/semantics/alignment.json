@@ -1,0 +1,422 @@
+{
+ "pins": {
+  "prov-o.ttl": "7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96",
+  "bfo-core.ttl": "a7f0385eb859e707fa81bad532ff252427dc3490e3896a929332016fc53d9ece",
+  "cco-information.ttl": "294f81969d05af6d941625e08636d7f1289a1e36908aae22ca48d6176417571b"
+ },
+ "reasoner": "owlrl 7.6.2, OWL 2 RL rules",
+ "triples": {
+  "sample": 299,
+  "outside": 3960
+ },
+ "trials": {
+  "nothing added": {
+   "added": [],
+   "clashes": 0,
+   "first": null,
+   "new_types": [],
+   "sameAs_between_records": 0
+  },
+  "the candidates of bridge.ttl as subclasses": {
+   "added": [
+    [
+     "https://example.org/ripo-experimental/0.2#IndividuationHypothesis",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#MembershipAssessment",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#BoundaryRepresentation",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#LineageAssertion",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#InformationRecord",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#RoleLabel",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#ExtractionRun",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo/0.1#ObservationProcess",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ]
+   ],
+   "clashes": 0,
+   "first": null,
+   "new_types": [
+    "http://purl.obolibrary.org/obo/BFO_0000001",
+    "http://purl.obolibrary.org/obo/BFO_0000002",
+    "http://purl.obolibrary.org/obo/BFO_0000003",
+    "http://purl.obolibrary.org/obo/BFO_0000015",
+    "http://purl.obolibrary.org/obo/BFO_0000031",
+    "https://www.commoncoreontologies.org/ont00000958"
+   ],
+   "sameAs_between_records": 0
+  },
+  "and a role label is a BFO role": {
+   "added": [
+    [
+     "https://example.org/ripo-experimental/0.2#IndividuationHypothesis",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#MembershipAssessment",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#BoundaryRepresentation",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#LineageAssertion",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#InformationRecord",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#RoleLabel",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#ExtractionRun",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo/0.1#ObservationProcess",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo/0.1#RoleLabel",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000023"
+    ]
+   ],
+   "clashes": 2,
+   "first": [
+    "https://example.org/ripo/example/instrument",
+    "both http://purl.obolibrary.org/obo/BFO_0000020 and http://purl.obolibrary.org/obo/BFO_0000031"
+   ],
+   "new_types": [
+    "http://purl.obolibrary.org/obo/BFO_0000001",
+    "http://purl.obolibrary.org/obo/BFO_0000002",
+    "http://purl.obolibrary.org/obo/BFO_0000003",
+    "http://purl.obolibrary.org/obo/BFO_0000015",
+    "http://purl.obolibrary.org/obo/BFO_0000017",
+    "http://purl.obolibrary.org/obo/BFO_0000020",
+    "http://purl.obolibrary.org/obo/BFO_0000023",
+    "http://purl.obolibrary.org/obo/BFO_0000031",
+    "https://www.commoncoreontologies.org/ont00000958"
+   ],
+   "sameAs_between_records": 0
+  },
+  "and a hypothesis is a BFO process": {
+   "added": [
+    [
+     "https://example.org/ripo-experimental/0.2#IndividuationHypothesis",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#MembershipAssessment",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#BoundaryRepresentation",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#LineageAssertion",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#InformationRecord",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#RoleLabel",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#ExtractionRun",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo/0.1#ObservationProcess",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#IndividuationHypothesis",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ]
+   ],
+   "clashes": 16,
+   "first": [
+    "urn:ripo:split_merge:t0:c0",
+    "both http://purl.obolibrary.org/obo/BFO_0000002 and http://purl.obolibrary.org/obo/BFO_0000003"
+   ],
+   "new_types": [
+    "http://purl.obolibrary.org/obo/BFO_0000001",
+    "http://purl.obolibrary.org/obo/BFO_0000002",
+    "http://purl.obolibrary.org/obo/BFO_0000003",
+    "http://purl.obolibrary.org/obo/BFO_0000015",
+    "http://purl.obolibrary.org/obo/BFO_0000031",
+    "https://www.commoncoreontologies.org/ont00000958"
+   ],
+   "sameAs_between_records": 0
+  },
+  "and a boundary representation is a fiat surface": {
+   "added": [
+    [
+     "https://example.org/ripo-experimental/0.2#IndividuationHypothesis",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#MembershipAssessment",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#BoundaryRepresentation",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#LineageAssertion",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#InformationRecord",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#RoleLabel",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#ExtractionRun",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo/0.1#ObservationProcess",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#BoundaryRepresentation",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000146"
+    ]
+   ],
+   "clashes": 1,
+   "first": [
+    "urn:ripo:split_merge:t0:c0:boundary",
+    "both http://purl.obolibrary.org/obo/BFO_0000004 and http://purl.obolibrary.org/obo/BFO_0000031"
+   ],
+   "new_types": [
+    "http://purl.obolibrary.org/obo/BFO_0000001",
+    "http://purl.obolibrary.org/obo/BFO_0000002",
+    "http://purl.obolibrary.org/obo/BFO_0000003",
+    "http://purl.obolibrary.org/obo/BFO_0000004",
+    "http://purl.obolibrary.org/obo/BFO_0000015",
+    "http://purl.obolibrary.org/obo/BFO_0000031",
+    "http://purl.obolibrary.org/obo/BFO_0000140",
+    "http://purl.obolibrary.org/obo/BFO_0000141",
+    "http://purl.obolibrary.org/obo/BFO_0000146",
+    "https://www.commoncoreontologies.org/ont00000958"
+   ],
+   "sameAs_between_records": 0
+  },
+  "and a participation record is a BFO process": {
+   "added": [
+    [
+     "https://example.org/ripo-experimental/0.2#IndividuationHypothesis",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#MembershipAssessment",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#BoundaryRepresentation",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#LineageAssertion",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#InformationRecord",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#RoleLabel",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#ExtractionRun",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo/0.1#ObservationProcess",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo/0.1#EndpointParticipation",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ]
+   ],
+   "clashes": 2,
+   "first": [
+    "https://example.org/ripo/example/p1",
+    "both http://purl.obolibrary.org/obo/BFO_0000002 and http://purl.obolibrary.org/obo/BFO_0000003"
+   ],
+   "new_types": [
+    "http://purl.obolibrary.org/obo/BFO_0000001",
+    "http://purl.obolibrary.org/obo/BFO_0000002",
+    "http://purl.obolibrary.org/obo/BFO_0000003",
+    "http://purl.obolibrary.org/obo/BFO_0000015",
+    "http://purl.obolibrary.org/obo/BFO_0000031",
+    "https://www.commoncoreontologies.org/ont00000958"
+   ],
+   "sameAs_between_records": 0
+  },
+  "and a run is a record": {
+   "added": [
+    [
+     "https://example.org/ripo-experimental/0.2#IndividuationHypothesis",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#MembershipAssessment",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#BoundaryRepresentation",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#LineageAssertion",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#InformationRecord",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo/0.1#RoleLabel",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#ExtractionRun",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo/0.1#ObservationProcess",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000015"
+    ],
+    [
+     "https://example.org/ripo-experimental/0.2#ExtractionRun",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "https://www.commoncoreontologies.org/ont00000958"
+    ]
+   ],
+   "clashes": 1,
+   "first": [
+    "urn:ripo:run:654-v02",
+    "both http://purl.obolibrary.org/obo/BFO_0000002 and http://purl.obolibrary.org/obo/BFO_0000003"
+   ],
+   "new_types": [
+    "http://purl.obolibrary.org/obo/BFO_0000001",
+    "http://purl.obolibrary.org/obo/BFO_0000002",
+    "http://purl.obolibrary.org/obo/BFO_0000003",
+    "http://purl.obolibrary.org/obo/BFO_0000015",
+    "http://purl.obolibrary.org/obo/BFO_0000031",
+    "https://www.commoncoreontologies.org/ont00000958"
+   ],
+   "sameAs_between_records": 0
+  },
+  "a role label is a BFO role, alone": {
+   "added": [
+    [
+     "https://example.org/ripo/0.1#RoleLabel",
+     "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+     "http://purl.obolibrary.org/obo/BFO_0000023"
+    ]
+   ],
+   "clashes": 0,
+   "first": null,
+   "new_types": [
+    "http://purl.obolibrary.org/obo/BFO_0000001",
+    "http://purl.obolibrary.org/obo/BFO_0000002",
+    "http://purl.obolibrary.org/obo/BFO_0000017",
+    "http://purl.obolibrary.org/obo/BFO_0000020",
+    "http://purl.obolibrary.org/obo/BFO_0000023"
+   ],
+   "sameAs_between_records": 0
+  }
+ },
+ "lineage_as_identity": {
+  "hypotheses": 16,
+  "after_merging": 2,
+  "clashes": 16
+ }
+}

@@ -1,0 +1,6 @@
+# What was the verdict at an earlier time? ?asOf is bound by the caller.
+PREFIX ripo: <https://example.org/ripo/0.1#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT ?claim ?status WHERE { ?a ripo:assesses ?claim ; ripo:assessmentStatus ?status ; ripo:recordedAt ?at . FILTER (?at <= ?asOf)
+  FILTER NOT EXISTS { ?later prov:wasRevisionOf ?a ; ripo:recordedAt ?then . FILTER (?then <= ?asOf) } } ORDER BY ?claim ?status

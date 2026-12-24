@@ -13,6 +13,7 @@ An independent research specification and executable reference model for **Relat
 - [Comparison of extraction methods](docs/COMPARISON.md): Markov, modularity and a block model on nine synthetic scenarios, with the cases in which each one fails.
 - [RIPO snapshots as Inc structures](docs/INC.md): an encoding with a round trip, bisimilarity versus identity, and when resonance descends to the quotient. Lean was not run.
 - [Does it keep itself going?](docs/CAUSAL.md): matched interventions on eight simulated systems, the rate of unresolved studies, and why the toy results 1, 2/11 and 0 are not a ranking.
+- [Records, claims and other ontologies](docs/SEMANTICS.md): the bridge from 0.2 records to 0.1 claims, six competency queries, and trials of links to PROV, BFO and CCO.
 - [Precise operational definitions and equations](DEFINITIONS.md): the finite Markov objective, tie policy, contour field and counterexamples.
 - [Source provenance and qualification](docs/PROVENANCE.md): recovered v0.2 algorithm versus the new v0.3 input/output profile.
 - [Alignment policy](docs/ALIGNMENT.md): RDF/OWL/SHACL/PROV and candidate BFO/CCO correspondences.
