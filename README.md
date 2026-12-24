@@ -12,6 +12,7 @@ An independent research specification and executable reference model for **Relat
 - [Study protocol, version 1.0.0](docs/PROTOCOL.md): observation fields, windows, synthetic scenarios, seeds, scores and stopping rules, fixed before any methods are compared.
 - [Comparison of extraction methods](docs/COMPARISON.md): Markov, modularity and a block model on nine synthetic scenarios, with the cases in which each one fails.
 - [RIPO snapshots as Inc structures](docs/INC.md): an encoding with a round trip, bisimilarity versus identity, and when resonance descends to the quotient. Lean was not run.
+- [Does it keep itself going?](docs/CAUSAL.md): matched interventions on eight simulated systems, the rate of unresolved studies, and why the toy results 1, 2/11 and 0 are not a ranking.
 - [Precise operational definitions and equations](DEFINITIONS.md): the finite Markov objective, tie policy, contour field and counterexamples.
 - [Source provenance and qualification](docs/PROVENANCE.md): recovered v0.2 algorithm versus the new v0.3 input/output profile.
 - [Alignment policy](docs/ALIGNMENT.md): RDF/OWL/SHACL/PROV and candidate BFO/CCO correspondences.
@@ -112,6 +113,6 @@ The last figure stacks contour slices at observation steps; its axes are display
 
 ## What remains open
 
-SBM comparison, coherent sets, Markov blankets, directed/typed hypergraphs, overlapping membership, empirical data, predictive holdout evaluation, calibrated uncertainty and matched causal interventions remain research work. RDF parsing and bounded SHACL conformance are tested; OWL consistency, BFO/CCO equivalence and Inc correspondence proofs are not. A Git hash, signature or CID would not certify a measurement's truth or continuity of consciousness.
+SBM comparison, coherent sets, Markov blankets, directed/typed hypergraphs, overlapping membership, empirical data, predictive holdout evaluation, calibrated uncertainty and causal interventions on real systems remain research work. RDF parsing and bounded SHACL conformance are tested; OWL consistency, BFO/CCO equivalence and Inc correspondence proofs are not. A Git hash, signature or CID would not certify a measurement's truth or continuity of consciousness.
 
 Generated artifacts record the actual local environment. Source reconstruction and local tests do not establish byte-for-byte reproduction of the earlier private archive; see [provenance](docs/PROVENANCE.md). No open-source license has been selected in this repository; public source visibility alone grants no license beyond the hosting platform's terms.
