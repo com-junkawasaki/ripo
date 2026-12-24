@@ -1,0 +1,97 @@
+{
+ "version": "1.0.0",
+ "issue": "KOTOBA-344",
+ "question": "Does a group keep itself going, or is it held from outside, or does it merely stay?",
+ "parameters": {
+  "steps": 700,
+  "baseline": 50,
+  "hold_from": 200,
+  "hold_until": 400,
+  "window": 100,
+  "delta": 0.3,
+  "margin": 0.1,
+  "held": 0.5,
+  "noise": 0.01,
+  "latent_noise": 0.05
+ },
+ "systems": {
+  "mutual": {
+   "truth": "mutual",
+   "text": "a and b make each other, using the supply e"
+  },
+  "supplied": {
+   "truth": "supplied_from_outside",
+   "text": "a and b are each filled from e and leak"
+  },
+  "common_cause": {
+   "truth": "supplied_from_outside",
+   "text": "a latent cause drives a, and five steps later b"
+  },
+  "resident": {
+   "truth": "resident",
+   "text": "nothing is made and almost nothing is lost"
+  },
+  "one_way": {
+   "truth": "one_way",
+   "text": "a is filled from e, b is made by a"
+  },
+  "open_mutual": {
+   "truth": "mutual_and_supplied",
+   "text": "as mutual, and both also exchange with e at the rate of their loss"
+  },
+  "confounded_mutual": {
+   "truth": "mutual",
+   "text": "as mutual, with a latent common cause"
+  },
+  "starved_mutual": {
+   "truth": "not_held",
+   "text": "as mutual, with half the supply"
+  }
+ },
+ "runs": {
+  "development": {
+   "first_seed": 0,
+   "studies": 20,
+   "replicates": [
+    10,
+    40
+   ],
+   "noise": [
+    0.01,
+    0.03
+   ]
+  },
+  "holdout": {
+   "first_seed": 1000,
+   "studies": 100,
+   "replicates": [
+    10,
+    40
+   ],
+   "noise": [
+    0.01,
+    0.03
+   ]
+  }
+ },
+ "definitions": {
+  "system": "two members a and b (inside), a supply e (outside), a bystander c (measured, no arrow to a or b), a latent cause z",
+  "level": "mean of a and b in the last window; units are chosen so that every variable rests at 1 with full supply",
+  "held": "the level is above `held` at the end without any intervention",
+  "hold": "do(x := m - delta) from hold_from to hold_until, where m is the mean of x in the same copy during the baseline before; all other mechanisms stay",
+  "effect": "(mean of the target in the last window of the hold with delta 0 minus the same with delta) / delta",
+  "comeback": "the level is above `held` at the end after a and b were both held at 0 and released"
+ },
+ "decision_rules": [
+  "margin rule for one effect, 95% interval: supported if low > margin; absent if the interval is inside (-margin, margin); else unresolved",
+  "control supported: invalid_control",
+  "held in at most 10% of the copies: not_held",
+  "held in less than 90%, comeback between 10% and 90%, control unresolved, or a member effect unresolved: unresolved",
+  "both member effects supported: mutual, or mutual_and_supplied if it comes back",
+  "one supported and one absent: one_way",
+  "both absent: supplied_from_outside if it comes back, else resident"
+ ],
+ "matching": "the four variables are held for the same time, with the same delta in the same units, each against a hold with delta 0",
+ "not_decided_by_this": "which arrow is more important, which part of the supply is replaceable, anything about systems with other equations",
+ "stopping": "development seeds may be used to change the plan; the holdout is run once after the code is committed; every cell is reported"
+}

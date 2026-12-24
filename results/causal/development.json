@@ -1,0 +1,2005 @@
+{
+ "protocol": "1.0.0",
+ "run": "development",
+ "plan": {
+  "first_seed": 0,
+  "studies": 20,
+  "replicates": [
+   10,
+   40
+  ],
+  "noise": [
+   0.01,
+   0.03
+  ]
+ },
+ "cells": {
+  "mutual|10|0.01": {
+   "truth": "mutual",
+   "verdicts": {
+    "mutual": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 16,
+    "b_predicts_a": 18
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.572379,
+     "sd": 0.019875,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.578631,
+     "sd": 0.018134,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 3.248587,
+     "sd": 0.017352,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 3.246977,
+     "sd": 0.014087,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.000608,
+     "sd": 0.013747,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.000958,
+     "sd": 0.021229,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.0
+  },
+  "mutual|10|0.03": {
+   "truth": "mutual",
+   "verdicts": {
+    "unresolved": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 19,
+    "b_predicts_a": 16
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.607688,
+     "sd": 0.054574,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.589987,
+     "sd": 0.051807,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 3.06398,
+     "sd": 0.060164,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 3.04791,
+     "sd": 0.071521,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.009853,
+     "sd": 0.049429,
+     "verdicts": {
+      "unresolved": 17,
+      "absent": 3
+     }
+    },
+    "control->b": {
+     "mean": -0.011581,
+     "sd": 0.050423,
+     "verdicts": {
+      "unresolved": 18,
+      "absent": 2
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.16
+  },
+  "mutual|40|0.01": {
+   "truth": "mutual",
+   "verdicts": {
+    "mutual": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 19,
+    "b_predicts_a": 20
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.573655,
+     "sd": 0.009422,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.573311,
+     "sd": 0.008978,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 3.248835,
+     "sd": 0.008655,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 3.245914,
+     "sd": 0.008785,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.001583,
+     "sd": 0.008588,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.00206,
+     "sd": 0.009627,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.0
+  },
+  "mutual|40|0.03": {
+   "truth": "mutual",
+   "verdicts": {
+    "unresolved": 11,
+    "mutual": 9
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 20,
+    "b_predicts_a": 20
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.58298,
+     "sd": 0.036446,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.586751,
+     "sd": 0.024597,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 3.077999,
+     "sd": 0.029172,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 3.067224,
+     "sd": 0.035875,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.003024,
+     "sd": 0.02976,
+     "verdicts": {
+      "absent": 17,
+      "unresolved": 3
+     }
+    },
+    "control->b": {
+     "mean": 0.004562,
+     "sd": 0.018757,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.1375
+  },
+  "supplied|10|0.01": {
+   "truth": "supplied_from_outside",
+   "verdicts": {
+    "supplied_from_outside": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.003858,
+     "sd": 0.014063,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.00341,
+     "sd": 0.012001,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.000021,
+     "sd": 0.015313,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.002312,
+     "sd": 0.013511,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.001867,
+     "sd": 0.012112,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.000488,
+     "sd": 0.015617,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "supplied|10|0.03": {
+   "truth": "supplied_from_outside",
+   "verdicts": {
+    "unresolved": 19,
+    "supplied_from_outside": 1
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.011675,
+     "sd": 0.043863,
+     "verdicts": {
+      "unresolved": 14,
+      "absent": 6
+     }
+    },
+    "b->a": {
+     "mean": 0.010839,
+     "sd": 0.030477,
+     "verdicts": {
+      "unresolved": 14,
+      "absent": 6
+     }
+    },
+    "environment->a": {
+     "mean": 0.988618,
+     "sd": 0.045053,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 0.987612,
+     "sd": 0.048881,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.010025,
+     "sd": 0.039238,
+     "verdicts": {
+      "unresolved": 14,
+      "absent": 6
+     }
+    },
+    "control->b": {
+     "mean": -0.007726,
+     "sd": 0.04122,
+     "verdicts": {
+      "unresolved": 14,
+      "absent": 6
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "supplied|40|0.01": {
+   "truth": "supplied_from_outside",
+   "verdicts": {
+    "supplied_from_outside": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": -0.000649,
+     "sd": 0.007677,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": -0.000693,
+     "sd": 0.006471,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.000913,
+     "sd": 0.007725,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 0.999234,
+     "sd": 0.007985,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.001721,
+     "sd": 0.006818,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.001637,
+     "sd": 0.006788,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "supplied|40|0.03": {
+   "truth": "supplied_from_outside",
+   "verdicts": {
+    "supplied_from_outside": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.003011,
+     "sd": 0.024871,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.000663,
+     "sd": 0.017762,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.006819,
+     "sd": 0.020543,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 0.998365,
+     "sd": 0.025089,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.000254,
+     "sd": 0.02224,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.004689,
+     "sd": 0.015392,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "common_cause|10|0.01": {
+   "truth": "supplied_from_outside",
+   "verdicts": {
+    "unresolved": 20
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 20,
+    "b_predicts_a": 20
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.003521,
+     "sd": 0.074512,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.010478,
+     "sd": 0.059246,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "environment->a": {
+     "mean": -0.006238,
+     "sd": 0.070669,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "environment->b": {
+     "mean": -0.000808,
+     "sd": 0.076466,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.011579,
+     "sd": 0.072274,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.010611,
+     "sd": 0.052112,
+     "verdicts": {
+      "unresolved": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "common_cause|10|0.03": {
+   "truth": "supplied_from_outside",
+   "verdicts": {
+    "unresolved": 20
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 20,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.011547,
+     "sd": 0.064627,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.004033,
+     "sd": 0.070198,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "environment->a": {
+     "mean": -0.019423,
+     "sd": 0.088808,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "environment->b": {
+     "mean": 0.005719,
+     "sd": 0.078731,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.00499,
+     "sd": 0.065074,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.023571,
+     "sd": 0.084265,
+     "verdicts": {
+      "unresolved": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "common_cause|40|0.01": {
+   "truth": "supplied_from_outside",
+   "verdicts": {
+    "unresolved": 17,
+    "supplied_from_outside": 3
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 20,
+    "b_predicts_a": 20
+   },
+   "effects": {
+    "a->b": {
+     "mean": -0.012172,
+     "sd": 0.035406,
+     "verdicts": {
+      "absent": 11,
+      "unresolved": 9
+     }
+    },
+    "b->a": {
+     "mean": -0.008175,
+     "sd": 0.035796,
+     "verdicts": {
+      "absent": 13,
+      "unresolved": 7
+     }
+    },
+    "environment->a": {
+     "mean": 0.004062,
+     "sd": 0.033,
+     "verdicts": {
+      "absent": 11,
+      "unresolved": 9
+     }
+    },
+    "environment->b": {
+     "mean": 0.006403,
+     "sd": 0.033888,
+     "verdicts": {
+      "absent": 13,
+      "unresolved": 7
+     }
+    },
+    "control->a": {
+     "mean": 0.003123,
+     "sd": 0.037805,
+     "verdicts": {
+      "absent": 12,
+      "unresolved": 8
+     }
+    },
+    "control->b": {
+     "mean": 0.006842,
+     "sd": 0.032345,
+     "verdicts": {
+      "absent": 11,
+      "unresolved": 9
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "common_cause|40|0.03": {
+   "truth": "supplied_from_outside",
+   "verdicts": {
+    "unresolved": 18,
+    "supplied_from_outside": 2
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 20,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.004674,
+     "sd": 0.0453,
+     "verdicts": {
+      "unresolved": 11,
+      "absent": 9
+     }
+    },
+    "b->a": {
+     "mean": -0.015673,
+     "sd": 0.028965,
+     "verdicts": {
+      "absent": 11,
+      "unresolved": 9
+     }
+    },
+    "environment->a": {
+     "mean": -0.004949,
+     "sd": 0.029402,
+     "verdicts": {
+      "absent": 14,
+      "unresolved": 6
+     }
+    },
+    "environment->b": {
+     "mean": -0.008979,
+     "sd": 0.031169,
+     "verdicts": {
+      "absent": 14,
+      "unresolved": 6
+     }
+    },
+    "control->a": {
+     "mean": -0.004361,
+     "sd": 0.036386,
+     "verdicts": {
+      "absent": 11,
+      "unresolved": 9
+     }
+    },
+    "control->b": {
+     "mean": -0.00545,
+     "sd": 0.02865,
+     "verdicts": {
+      "absent": 11,
+      "unresolved": 9
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "resident|10|0.01": {
+   "truth": "resident",
+   "verdicts": {
+    "resident": 17,
+    "unresolved": 3
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 0,
+    "b_predicts_a": 1
+   },
+   "effects": {
+    "a->b": {
+     "mean": -0.002151,
+     "sd": 0.020766,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.004134,
+     "sd": 0.0236,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": -0.001809,
+     "sd": 0.023526,
+     "verdicts": {
+      "absent": 19,
+      "unresolved": 1
+     }
+    },
+    "environment->b": {
+     "mean": -0.004613,
+     "sd": 0.027145,
+     "verdicts": {
+      "absent": 19,
+      "unresolved": 1
+     }
+    },
+    "control->a": {
+     "mean": 0.003078,
+     "sd": 0.026246,
+     "verdicts": {
+      "absent": 19,
+      "unresolved": 1
+     }
+    },
+    "control->b": {
+     "mean": 0.009127,
+     "sd": 0.029568,
+     "verdicts": {
+      "absent": 18,
+      "unresolved": 2
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.0
+  },
+  "resident|10|0.03": {
+   "truth": "resident",
+   "verdicts": {
+    "unresolved": 20
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.009614,
+     "sd": 0.068691,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "b->a": {
+     "mean": -0.003501,
+     "sd": 0.060593,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "environment->a": {
+     "mean": 0.005702,
+     "sd": 0.082823,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "environment->b": {
+     "mean": -0.018772,
+     "sd": 0.061453,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.014619,
+     "sd": 0.071501,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.012616,
+     "sd": 0.070747,
+     "verdicts": {
+      "unresolved": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.0
+  },
+  "resident|40|0.01": {
+   "truth": "resident",
+   "verdicts": {
+    "resident": 20
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.000102,
+     "sd": 0.010832,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.003435,
+     "sd": 0.012143,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": -0.000349,
+     "sd": 0.012579,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->b": {
+     "mean": -0.005073,
+     "sd": 0.013883,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.001058,
+     "sd": 0.00914,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.000795,
+     "sd": 0.008534,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.0
+  },
+  "resident|40|0.03": {
+   "truth": "resident",
+   "verdicts": {
+    "unresolved": 18,
+    "resident": 2
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 1,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.007598,
+     "sd": 0.03351,
+     "verdicts": {
+      "absent": 11,
+      "unresolved": 9
+     }
+    },
+    "b->a": {
+     "mean": -0.006445,
+     "sd": 0.031035,
+     "verdicts": {
+      "absent": 11,
+      "unresolved": 9
+     }
+    },
+    "environment->a": {
+     "mean": 0.004011,
+     "sd": 0.028734,
+     "verdicts": {
+      "absent": 14,
+      "unresolved": 6
+     }
+    },
+    "environment->b": {
+     "mean": 0.003155,
+     "sd": 0.026216,
+     "verdicts": {
+      "absent": 14,
+      "unresolved": 6
+     }
+    },
+    "control->a": {
+     "mean": -0.005079,
+     "sd": 0.038278,
+     "verdicts": {
+      "unresolved": 11,
+      "absent": 9
+     }
+    },
+    "control->b": {
+     "mean": -0.001871,
+     "sd": 0.026789,
+     "verdicts": {
+      "absent": 13,
+      "unresolved": 7
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.0
+  },
+  "one_way|10|0.01": {
+   "truth": "one_way",
+   "verdicts": {
+    "one_way": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 15,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.572031,
+     "sd": 0.017202,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.00341,
+     "sd": 0.012001,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.000021,
+     "sd": 0.015313,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.404172,
+     "sd": 0.015605,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.001867,
+     "sd": 0.012112,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.000809,
+     "sd": 0.018446,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "one_way|10|0.03": {
+   "truth": "one_way",
+   "verdicts": {
+    "unresolved": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 20,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.601171,
+     "sd": 0.054078,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.010839,
+     "sd": 0.030477,
+     "verdicts": {
+      "unresolved": 14,
+      "absent": 6
+     }
+    },
+    "environment->a": {
+     "mean": 0.988618,
+     "sd": 0.045053,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.388737,
+     "sd": 0.052005,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.010025,
+     "sd": 0.039238,
+     "verdicts": {
+      "unresolved": 14,
+      "absent": 6
+     }
+    },
+    "control->b": {
+     "mean": -0.008987,
+     "sd": 0.042416,
+     "verdicts": {
+      "unresolved": 14,
+      "absent": 6
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "one_way|40|0.01": {
+   "truth": "one_way",
+   "verdicts": {
+    "one_way": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 20,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.573487,
+     "sd": 0.009107,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": -0.000693,
+     "sd": 0.006471,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.000913,
+     "sd": 0.007725,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.401443,
+     "sd": 0.009021,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.001721,
+     "sd": 0.006818,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.001631,
+     "sd": 0.008354,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "one_way|40|0.03": {
+   "truth": "one_way",
+   "verdicts": {
+    "one_way": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 20,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.576342,
+     "sd": 0.032084,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.000663,
+     "sd": 0.017762,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.006819,
+     "sd": 0.020543,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.40367,
+     "sd": 0.027876,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.000254,
+     "sd": 0.02224,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.004019,
+     "sd": 0.016556,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "open_mutual|10|0.01": {
+   "truth": "mutual_and_supplied",
+   "verdicts": {
+    "mutual_and_supplied": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 10,
+    "b_predicts_a": 13
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.287136,
+     "sd": 0.008051,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.289294,
+     "sd": 0.0071,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.292145,
+     "sd": 0.009475,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.293351,
+     "sd": 0.00906,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.000269,
+     "sd": 0.006749,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.00033,
+     "sd": 0.009844,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "open_mutual|10|0.03": {
+   "truth": "mutual_and_supplied",
+   "verdicts": {
+    "mutual_and_supplied": 18,
+    "unresolved": 2
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 8,
+    "b_predicts_a": 12
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.299102,
+     "sd": 0.026383,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.291229,
+     "sd": 0.021677,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.282299,
+     "sd": 0.024692,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.287562,
+     "sd": 0.029985,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.00673,
+     "sd": 0.023683,
+     "verdicts": {
+      "absent": 18,
+      "unresolved": 2
+     }
+    },
+    "control->b": {
+     "mean": -0.005569,
+     "sd": 0.023218,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "open_mutual|40|0.01": {
+   "truth": "mutual_and_supplied",
+   "verdicts": {
+    "mutual_and_supplied": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 19,
+    "b_predicts_a": 18
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.287004,
+     "sd": 0.004465,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.286319,
+     "sd": 0.004139,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.292964,
+     "sd": 0.005087,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.290904,
+     "sd": 0.004343,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.000623,
+     "sd": 0.003881,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.001102,
+     "sd": 0.004283,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "open_mutual|40|0.03": {
+   "truth": "mutual_and_supplied",
+   "verdicts": {
+    "mutual_and_supplied": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 18,
+    "b_predicts_a": 16
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.288298,
+     "sd": 0.014539,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.290679,
+     "sd": 0.010514,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 1.300402,
+     "sd": 0.014876,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 1.294292,
+     "sd": 0.014949,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.000769,
+     "sd": 0.01372,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.003358,
+     "sd": 0.009447,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 1.0
+  },
+  "confounded_mutual|10|0.01": {
+   "truth": "mutual",
+   "verdicts": {
+    "unresolved": 20
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 20,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.568322,
+     "sd": 0.067357,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.576865,
+     "sd": 0.066966,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 3.136882,
+     "sd": 0.054269,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 3.110659,
+     "sd": 0.083234,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.003663,
+     "sd": 0.055379,
+     "verdicts": {
+      "unresolved": 19,
+      "absent": 1
+     }
+    },
+    "control->b": {
+     "mean": 0.006554,
+     "sd": 0.054411,
+     "verdicts": {
+      "unresolved": 18,
+      "absent": 2
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.1
+  },
+  "confounded_mutual|10|0.03": {
+   "truth": "mutual",
+   "verdicts": {
+    "unresolved": 20
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 20,
+    "b_predicts_a": 20
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.628958,
+     "sd": 0.102778,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.59754,
+     "sd": 0.080767,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 2.959154,
+     "sd": 0.12173,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 2.950714,
+     "sd": 0.114809,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.009345,
+     "sd": 0.080641,
+     "verdicts": {
+      "unresolved": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.006592,
+     "sd": 0.092847,
+     "verdicts": {
+      "unresolved": 20
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.455
+  },
+  "confounded_mutual|40|0.01": {
+   "truth": "mutual",
+   "verdicts": {
+    "mutual": 10,
+    "unresolved": 10
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 20,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.576419,
+     "sd": 0.033122,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.573404,
+     "sd": 0.0309,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 3.11116,
+     "sd": 0.042496,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 3.110367,
+     "sd": 0.04578,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.002669,
+     "sd": 0.031783,
+     "verdicts": {
+      "absent": 15,
+      "unresolved": 5
+     }
+    },
+    "control->b": {
+     "mean": 0.003814,
+     "sd": 0.027426,
+     "verdicts": {
+      "absent": 18,
+      "unresolved": 2
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.085
+  },
+  "confounded_mutual|40|0.03": {
+   "truth": "mutual",
+   "verdicts": {
+    "unresolved": 20
+   },
+   "observational": {
+    "dense": 20,
+    "a_predicts_b": 20,
+    "b_predicts_a": 20
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.586646,
+     "sd": 0.038877,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.587992,
+     "sd": 0.037011,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->a": {
+     "mean": 2.983532,
+     "sd": 0.037476,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "environment->b": {
+     "mean": 2.976052,
+     "sd": 0.068548,
+     "verdicts": {
+      "supported": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.003602,
+     "sd": 0.048696,
+     "verdicts": {
+      "unresolved": 15,
+      "absent": 5
+     }
+    },
+    "control->b": {
+     "mean": -0.002793,
+     "sd": 0.03036,
+     "verdicts": {
+      "unresolved": 12,
+      "absent": 8
+     }
+    }
+   },
+   "held": 1.0,
+   "comeback": 0.44
+  },
+  "starved_mutual|10|0.01": {
+   "truth": "not_held",
+   "verdicts": {
+    "not_held": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.002413,
+     "sd": 0.006658,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.003134,
+     "sd": 0.006568,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 0.000714,
+     "sd": 0.006217,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->b": {
+     "mean": 0.001432,
+     "sd": 0.007131,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.00196,
+     "sd": 0.006044,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": -0.000243,
+     "sd": 0.00773,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 0.0,
+   "comeback": 0.0
+  },
+  "starved_mutual|10|0.03": {
+   "truth": "not_held",
+   "verdicts": {
+    "not_held": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.01673,
+     "sd": 0.019446,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.017684,
+     "sd": 0.011737,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 0.006654,
+     "sd": 0.022881,
+     "verdicts": {
+      "absent": 19,
+      "unresolved": 1
+     }
+    },
+    "environment->b": {
+     "mean": 0.003194,
+     "sd": 0.024331,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->a": {
+     "mean": 0.005001,
+     "sd": 0.021266,
+     "verdicts": {
+      "absent": 19,
+      "unresolved": 1
+     }
+    },
+    "control->b": {
+     "mean": -0.003922,
+     "sd": 0.017653,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 0.0,
+   "comeback": 0.0
+  },
+  "starved_mutual|40|0.01": {
+   "truth": "not_held",
+   "verdicts": {
+    "not_held": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.000788,
+     "sd": 0.00255,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.000532,
+     "sd": 0.001671,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 0.00141,
+     "sd": 0.003306,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->b": {
+     "mean": 0.001198,
+     "sd": 0.00444,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.000679,
+     "sd": 0.003871,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": 0.000465,
+     "sd": 0.002459,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 0.0,
+   "comeback": 0.0
+  },
+  "starved_mutual|40|0.03": {
+   "truth": "not_held",
+   "verdicts": {
+    "not_held": 20
+   },
+   "observational": {
+    "dense": 0,
+    "a_predicts_b": 0,
+    "b_predicts_a": 0
+   },
+   "effects": {
+    "a->b": {
+     "mean": 0.012516,
+     "sd": 0.012597,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "b->a": {
+     "mean": 0.011388,
+     "sd": 0.009153,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->a": {
+     "mean": 0.012772,
+     "sd": 0.011289,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "environment->b": {
+     "mean": 0.010954,
+     "sd": 0.011932,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->a": {
+     "mean": -0.000883,
+     "sd": 0.010615,
+     "verdicts": {
+      "absent": 20
+     }
+    },
+    "control->b": {
+     "mean": -0.000423,
+     "sd": 0.011158,
+     "verdicts": {
+      "absent": 20
+     }
+    }
+   },
+   "held": 0.0,
+   "comeback": 0.0
+  }
+ },
+ "recovery": [
+  [
+   0.0,
+   1.0
+  ],
+  [
+   0.05,
+   1.0
+  ],
+  [
+   0.1,
+   1.0
+  ],
+  [
+   0.15,
+   1.0
+  ],
+  [
+   0.2,
+   1.0
+  ],
+  [
+   0.25,
+   1.0
+  ],
+  [
+   0.3,
+   1.0
+  ],
+  [
+   0.35,
+   1.0
+  ],
+  [
+   0.4,
+   1.0
+  ],
+  [
+   0.45,
+   1.0
+  ],
+  [
+   0.5,
+   1.0
+  ],
+  [
+   0.55,
+   1.0
+  ],
+  [
+   0.6,
+   1.0
+  ],
+  [
+   0.65,
+   1.0
+  ],
+  [
+   0.7,
+   1.0
+  ],
+  [
+   0.75,
+   0.25
+  ],
+  [
+   0.8,
+   0.0
+  ],
+  [
+   0.85,
+   0.0
+  ],
+  [
+   0.9,
+   0.0
+  ],
+  [
+   0.95,
+   0.0
+  ]
+ ],
+ "toy": [
+  {
+   "cut": "all of the link",
+   "removed": 0.45,
+   "rest": 0.18181818181818182
+  },
+  {
+   "cut": "all of the input",
+   "removed": 0.1,
+   "rest": 0.0
+  },
+  {
+   "cut": "0.1 taken from the link, as a fixed amount",
+   "removed": 0.1,
+   "rest": 0.0
+  },
+  {
+   "cut": "0.1 taken from the link, as a weaker link",
+   "removed": 0.1,
+   "rest": 0.4999999999999999
+  },
+  {
+   "cut": "0.05 of the link, as a fixed amount",
+   "removed": 0.05,
+   "rest": 0.4999999999999999
+  },
+  {
+   "cut": "0.05 of the input",
+   "removed": 0.05,
+   "rest": 0.4999999999999999
+  }
+ ]
+}
