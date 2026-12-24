@@ -11,6 +11,7 @@ An independent research specification and executable reference model for **Relat
 - [RIPO and physics, draft 1](docs/PHYSICS.md): claims that connect RIPO to thermodynamics and information geometry, with assumptions, sources, controls and what is not derived.
 - [Study protocol, version 1.0.0](docs/PROTOCOL.md): observation fields, windows, synthetic scenarios, seeds, scores and stopping rules, fixed before any methods are compared.
 - [Comparison of extraction methods](docs/COMPARISON.md): Markov, modularity and a block model on nine synthetic scenarios, with the cases in which each one fails.
+- [RIPO snapshots as Inc structures](docs/INC.md): an encoding with a round trip, bisimilarity versus identity, and when resonance descends to the quotient. Lean was not run.
 - [Precise operational definitions and equations](DEFINITIONS.md): the finite Markov objective, tie policy, contour field and counterexamples.
 - [Source provenance and qualification](docs/PROVENANCE.md): recovered v0.2 algorithm versus the new v0.3 input/output profile.
 - [Alignment policy](docs/ALIGNMENT.md): RDF/OWL/SHACL/PROV and candidate BFO/CCO correspondences.
