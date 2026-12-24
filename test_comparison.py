@@ -36,6 +36,8 @@ class Comparison(unittest.TestCase):
                          {frozenset(int(order[i]) for i in g) for g in groups(range(8), second['labels'])})
         with self.assertRaises(ValueError):
             c.sbm(a * 0.5)
+        with self.assertRaises(ValueError):
+            c.sbm(-a)
         self.assertEqual(c.sbm(a * 0)['status'], 'no_relational_evidence')
 
     def test_enumeration_against_a_second_program(self):
