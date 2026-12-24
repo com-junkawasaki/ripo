@@ -8,6 +8,7 @@ An independent research specification and executable reference model for **Relat
 
 - [Unified model and six-method comparison](docs/MODEL.md): connects the four ontological questions to individuation, dynamics, lineage and evidence.
 - [Core definitions, draft 1](docs/CORE.md): the typed signature, four kinds of sameness, persistence policies and five boundaries, each with a finite model and countermodel that runs.
+- [RIPO and physics, draft 1](docs/PHYSICS.md): claims that connect RIPO to thermodynamics and information geometry, with assumptions, sources, controls and what is not derived.
 - [Precise operational definitions and equations](DEFINITIONS.md): the finite Markov objective, tie policy, contour field and counterexamples.
 - [Source provenance and qualification](docs/PROVENANCE.md): recovered v0.2 algorithm versus the new v0.3 input/output profile.
 - [Alignment policy](docs/ALIGNMENT.md): RDF/OWL/SHACL/PROV and candidate BFO/CCO correspondences.
