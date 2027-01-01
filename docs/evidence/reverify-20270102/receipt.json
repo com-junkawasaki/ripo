@@ -1,0 +1,3965 @@
+{
+  "schema": "ripo.reverify-receipt.v1",
+  "issue": "KOTOBA-1140",
+  "parent_issue": "KOTOBA-340",
+  "bot_item": 1841,
+  "handan_scope": "codex:KOTOBA-1140",
+  "repo": "com-junkawasaki/ripo",
+  "branch": "rd/ripo-reverify-kotoba-1140",
+  "base_commit": "3f7ce77",
+  "verified_at_utc": "2027-01-01T22:46:03Z",
+  "execution_isolation": {
+    "scratch_venv": "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv",
+    "scratch_run_dir": "/Volumes/Extreme SSD/261201-development/scratch/ripo-reverify-run",
+    "committed_results_overwritten": false,
+    "git_archive_base": "HEAD (3f7ce77)"
+  },
+  "environment": {
+    "platform": "macOS-26.4-arm64-arm-64bit",
+    "processor": "arm64",
+    "python_used": "3.12.11 (/opt/homebrew/bin/python3.12)",
+    "system_python3_available": "3.15.0 (/opt/homebrew/bin/python3, not used)",
+    "node_version": "v26.0.0",
+    "uv_version": "0.9.30",
+    "direct_deps_matched_requirements_txt": true,
+    "packages_installed": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "matplotlib": "3.10.8",
+      "rdflib": "7.6.0",
+      "pyshacl": "0.40.2",
+      "owlrl": "7.6.2",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "html5rdf": "1.2.1",
+      "kiwisolver": "1.5.1",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "prettytable": "3.19.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "tzdata": "2026.6",
+      "wcwidth": "0.9.7"
+    },
+    "lock_drift_vs_requirements_lock_txt": {
+      "fonttools": [
+        "4.68.0",
+        "4.69.1"
+      ],
+      "packaging": [
+        "26.3",
+        "26.4"
+      ],
+      "prettytable": [
+        "3.18.0",
+        "3.19.0"
+      ],
+      "pyparsing": [
+        "3.3.3",
+        "3.3.4"
+      ],
+      "python-dateutil": [
+        "3.0.0",
+        "4.0.0"
+      ],
+      "wcwidth": [
+        "0.9.4",
+        "0.9.7"
+      ],
+      "six": [
+        "1.17.0",
+        null
+      ]
+    },
+    "host_load_caveat": "Host load averages were ~133.76–268.54 during execution; wall-clock timings reflect heavy CPU contention on 21mbp, not clean benchmarks."
+  },
+  "timings": {
+    "import_all_seconds": 13.49,
+    "unittest_discover_seconds": 349.856,
+    "steps": [
+      {
+        "step": "engine",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "engine.py"
+        ],
+        "returncode": 0,
+        "seconds": 11.6856
+      },
+      {
+        "step": "build",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "build.py"
+        ],
+        "returncode": 0,
+        "seconds": 72.5363
+      },
+      {
+        "step": "validate_rdf",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "scripts/validate_rdf.py"
+        ],
+        "returncode": 0,
+        "seconds": 95.5669
+      },
+      {
+        "step": "test_viewer",
+        "cmd": [
+          "node",
+          "test_viewer.cjs"
+        ],
+        "returncode": 0,
+        "seconds": 7.4572
+      },
+      {
+        "step": "ripo_fixture",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "ripo.py",
+          "fixture",
+          "--scenario",
+          "replacement",
+          "--output",
+          "examples/replacement.json"
+        ],
+        "returncode": 0,
+        "seconds": 3.5219
+      },
+      {
+        "step": "ripo_extract",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "ripo.py",
+          "extract",
+          "examples/replacement.json",
+          "--tau",
+          "1",
+          "--output",
+          "results/replacement-profile.json"
+        ],
+        "returncode": 0,
+        "seconds": 1.4626
+      },
+      {
+        "step": "market",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "market.py"
+        ],
+        "returncode": 0,
+        "seconds": 22.0835
+      },
+      {
+        "step": "compare_development",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "compare_methods.py",
+          "development"
+        ],
+        "returncode": 0,
+        "seconds": 121.5727
+      },
+      {
+        "step": "compare_holdout",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "compare_methods.py",
+          "holdout"
+        ],
+        "returncode": 0,
+        "seconds": 544.9202
+      },
+      {
+        "step": "test_comparison_fresh",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "-m",
+          "unittest",
+          "test_comparison",
+          "-v"
+        ],
+        "returncode": 1,
+        "seconds": 10.235
+      },
+      {
+        "step": "causal_development",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "causal_models.py",
+          "development"
+        ],
+        "returncode": 0,
+        "seconds": 204.0966
+      },
+      {
+        "step": "causal_holdout",
+        "cmd": [
+          "/Volumes/Extreme SSD/261201-development/scratch/ripo-venv/bin/python",
+          "-u",
+          "causal_models.py",
+          "holdout"
+        ],
+        "returncode": 0,
+        "seconds": 356.6026
+      }
+    ]
+  },
+  "unittest_summary": {
+    "total_discovered": 161,
+    "pass_1_with_holdout_removed_for_recompute": {
+      "passed": 159,
+      "failed": 0,
+      "errors": 2,
+      "skipped": 0,
+      "duration_seconds": 349.856,
+      "note": "Both errors were FileNotFoundError for results/comparison/holdout.json in test_comparison because scratch runner deleted holdout.json upfront to allow fresh compare_methods.py holdout execution."
+    },
+    "pass_2_test_comparison_after_fresh_holdout": {
+      "total": 12,
+      "passed": 11,
+      "failed": 1,
+      "errors": 0,
+      "duration_seconds": 6.04,
+      "failing_subtest": "test_document_matches_the_stored_results [cost]",
+      "note": "Only wall-clock timing cells in docs/COMPARISON.md differed (0.896/0.836/1.626 ms vs 0.435/0.346/1.665 ms); peak memory matched exactly (100/100/965 KiB) and all numeric comparison tables matched."
+    },
+    "module_counts": {
+      "test_causal_models": 16,
+      "test_comparison": 12,
+      "test_core_models": 18,
+      "test_engine": 16,
+      "test_inc_models": 22,
+      "test_live_analysis": 2,
+      "test_live_pilot": 7,
+      "test_market": 14,
+      "test_physics_models": 9,
+      "test_profile": 10,
+      "test_protocol": 15,
+      "test_semantics": 20
+    }
+  },
+  "baseline_results_sha256_before": {
+    "results/awai-live/latency.png": "03fb6563fb232513b81768d4881870f85eae1a9c972bd3ee2578f14870bde165",
+    "results/awai-live/samples.json": "122c2ef3165f70271e9788866d39f2c2a941f0529147ad660ec334a32ec84417",
+    "results/awai-live/summary.json": "4aca282c66de05b60591fe44e120d1834d07afba01fd10f00fb00a82ea6c4a05",
+    "results/awai-live/trials.json": "8e9ab3ccaa675a08d7e1ee053aa6bf8c066a43fe15f09b2f9037a453d39b5211",
+    "results/awai-live/validation.json": "42b029b858fe98f3a156df677b8c0066f98938619a83538370f56253437bf560",
+    "results/awai-market/comparison.png": "0306268630ccaa8423d2b90014104f1065a6e0f9adddf926347d299e4b2468d7",
+    "results/awai-market/result.json": "eec25e65e5dec195017b47bb84068151a5fe5ad44432814d84b93683420410b1",
+    "results/awai-market/validation.json": "fe732c06c957ca21e9f46ac8692c2f57ac566d433e8541e9a8f1d33412bbff34",
+    "results/causal/development.json": "9037df8e525677a03dde21599ee77c5c78462ce8214ccc1d57956f9edcfc811b",
+    "results/causal/holdout.json": "e6c09048cd031faf131f0ed9d714a2cab83d7d7fae7a0fd1eec25350fc04657f",
+    "results/comparison/development.json": "608282a857600d2e6fa12542183819537973dc544abb2ce77dac9e5899f820b4",
+    "results/comparison/holdout.json": "ef4cb527bb2d60385062dc0e28bbaceaed3d533deb3960d8cb28d08e07b090b7",
+    "results/experiment.json": "09bd774c201e7ffc70b4714ba925c4a91aa7732e90f9df30ec268125bd582c5b",
+    "results/hypotheses.jsonld": "5555bff3c5a13f5dcc3f2bbc79cbf5d8b7cfad8268a4438d6d0e2fecea8985dd",
+    "results/interventions.png": "b15d3421258c8dcfd0f601d9ec3515e252e128041b82891dfc68a7ef37dd8769",
+    "results/lineage-cases.png": "56c43dc55d29ccadf762967857d63b625f78cdc648642469747a5523f2f3774c",
+    "results/rdf-validation.json": "9df8dc83b0dea9d46d9413365f58fe53b371239159c048f0b306f45e7e6c0d0b",
+    "results/replacement-profile.json": "e13a4f5595a2725564e973c8a637a2b30b75ebe35fc15b3956d2cbea9c0b2da2",
+    "results/runtime.json": "324ecdba918f37d2e5f3c37cb3ebf4550d5597fece69f1649c06b5408222e0ad",
+    "results/semantics/alignment.json": "c34a4a0ff726b7fc856c87c3b4a58075fce95a769080d67bb90014a666bc08ad",
+    "results/temporal-contours-3d.png": "f26531bdd3fae22592c544e1fbad467352d5f1622af7ee2e4a502a76757ef233",
+    "results/tests.txt": "b478427d120db595d1286f4cd270ed039d4ab46ecb28603d8189d55d2297ef8f",
+    "results/viewer-data.json": "7bec5e3c1eb76f6ad468697af5f54cdc58b15bfac7ff2426336d8f22cc1f6728",
+    "results/viewer-test.json": "68ecd73b583ab8c185568cee1006e3e8ba3c344bd892f9018a9d2f5247ea911b"
+  },
+  "reproducibility_diffs": {
+    "results/experiment.json": {
+      "base_sha256": "09bd774c201e7ffc70b4714ba925c4a91aa7732e90f9df30ec268125bd582c5b",
+      "run_sha256": "4962233ef6fc480076ad7f92515a1c16a96255b6c0a6f0d0efa691eb5dcbdab0",
+      "byte_identical": false,
+      "ignored_keys": [
+        "seconds"
+      ],
+      "numeric_values_compared": 7948,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 223,
+      "ignored_summary": [
+        [
+          "scenarios[0].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "seconds",
+          "float"
+        ]
+      ]
+    },
+    "results/replacement-profile.json": {
+      "base_sha256": "e13a4f5595a2725564e973c8a637a2b30b75ebe35fc15b3956d2cbea9c0b2da2",
+      "run_sha256": "e13a4f5595a2725564e973c8a637a2b30b75ebe35fc15b3956d2cbea9c0b2da2",
+      "byte_identical": true,
+      "ignored_keys": [],
+      "numeric_values_compared": 109,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 0,
+      "ignored_summary": []
+    },
+    "results/awai-market/result.json": {
+      "base_sha256": "eec25e65e5dec195017b47bb84068151a5fe5ad44432814d84b93683420410b1",
+      "run_sha256": "eec25e65e5dec195017b47bb84068151a5fe5ad44432814d84b93683420410b1",
+      "byte_identical": true,
+      "ignored_keys": [],
+      "numeric_values_compared": 1142,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 0,
+      "ignored_summary": []
+    },
+    "results/comparison/development.json": {
+      "base_sha256": "608282a857600d2e6fa12542183819537973dc544abb2ce77dac9e5899f820b4",
+      "run_sha256": "ef9d37c9fc7f946008ddfc82637748525c6208bdc5495f796b34cc7c27716958",
+      "byte_identical": false,
+      "ignored_keys": [
+        "cost"
+      ],
+      "numeric_values_compared": 4569,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 1,
+      "ignored_summary": [
+        [
+          "cost",
+          "dict"
+        ]
+      ]
+    },
+    "results/comparison/holdout.json": {
+      "base_sha256": "ef4cb527bb2d60385062dc0e28bbaceaed3d533deb3960d8cb28d08e07b090b7",
+      "run_sha256": "01db776d256ed27a288a4294159b55117d2609a02f04428a3d35311baa4bc1da",
+      "byte_identical": false,
+      "ignored_keys": [
+        "cost"
+      ],
+      "numeric_values_compared": 4572,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 1,
+      "ignored_summary": [
+        [
+          "cost",
+          "dict"
+        ]
+      ]
+    },
+    "results/causal/development.json": {
+      "base_sha256": "9037df8e525677a03dde21599ee77c5c78462ce8214ccc1d57956f9edcfc811b",
+      "run_sha256": "9037df8e525677a03dde21599ee77c5c78462ce8214ccc1d57956f9edcfc811b",
+      "byte_identical": true,
+      "ignored_keys": [],
+      "numeric_values_compared": 875,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 0,
+      "ignored_summary": []
+    },
+    "results/causal/holdout.json": {
+      "base_sha256": "e6c09048cd031faf131f0ed9d714a2cab83d7d7fae7a0fd1eec25350fc04657f",
+      "run_sha256": "e6c09048cd031faf131f0ed9d714a2cab83d7d7fae7a0fd1eec25350fc04657f",
+      "byte_identical": true,
+      "ignored_keys": [],
+      "numeric_values_compared": 895,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 0,
+      "ignored_summary": []
+    },
+    "results/hypotheses.jsonld": {
+      "base_sha256": "5555bff3c5a13f5dcc3f2bbc79cbf5d8b7cfad8268a4438d6d0e2fecea8985dd",
+      "run_sha256": "5555bff3c5a13f5dcc3f2bbc79cbf5d8b7cfad8268a4438d6d0e2fecea8985dd",
+      "byte_identical": true,
+      "ignored_keys": [],
+      "numeric_values_compared": 733,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 0,
+      "ignored_summary": []
+    },
+    "results/viewer-data.json": {
+      "base_sha256": "7bec5e3c1eb76f6ad468697af5f54cdc58b15bfac7ff2426336d8f22cc1f6728",
+      "run_sha256": "520b0e1397ea17a6861f14c22262b6e444653b3adffc580e6576e4d2833eeb3f",
+      "byte_identical": false,
+      "ignored_keys": [
+        "seconds"
+      ],
+      "numeric_values_compared": 12642,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 223,
+      "ignored_summary": [
+        [
+          "scenarios[0].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[0].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[1].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[2].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[3].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].mechanism_result.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[4].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[0].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[1].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[2].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[3].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[4].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].modularity.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.0.1.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.0.3.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.1.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.10.0.seconds",
+          "float"
+        ],
+        [
+          "scenarios[5].frames[5].results.3.0.seconds",
+          "float"
+        ],
+        [
+          "seconds",
+          "float"
+        ]
+      ]
+    },
+    "results/runtime.json": {
+      "base_sha256": "324ecdba918f37d2e5f3c37cb3ebf4550d5597fece69f1649c06b5408222e0ad",
+      "run_sha256": "324ecdba918f37d2e5f3c37cb3ebf4550d5597fece69f1649c06b5408222e0ad",
+      "byte_identical": true,
+      "ignored_keys": [],
+      "numeric_values_compared": 0,
+      "max_abs_diff": 0.0,
+      "diff_count": 0,
+      "sample_diffs": [],
+      "ignored_diff_count": 0,
+      "ignored_summary": []
+    },
+    "results/interventions.png": {
+      "base_sha256": "b15d3421258c8dcfd0f601d9ec3515e252e128041b82891dfc68a7ef37dd8769",
+      "run_sha256": "b15d3421258c8dcfd0f601d9ec3515e252e128041b82891dfc68a7ef37dd8769",
+      "byte_identical": true
+    },
+    "results/lineage-cases.png": {
+      "base_sha256": "56c43dc55d29ccadf762967857d63b625f78cdc648642469747a5523f2f3774c",
+      "run_sha256": "56c43dc55d29ccadf762967857d63b625f78cdc648642469747a5523f2f3774c",
+      "byte_identical": true
+    },
+    "results/temporal-contours-3d.png": {
+      "base_sha256": "f26531bdd3fae22592c544e1fbad467352d5f1622af7ee2e4a502a76757ef233",
+      "run_sha256": "f26531bdd3fae22592c544e1fbad467352d5f1622af7ee2e4a502a76757ef233",
+      "byte_identical": true
+    },
+    "results/awai-market/comparison.png": {
+      "base_sha256": "0306268630ccaa8423d2b90014104f1065a6e0f9adddf926347d299e4b2468d7",
+      "run_sha256": "0306268630ccaa8423d2b90014104f1065a6e0f9adddf926347d299e4b2468d7",
+      "byte_identical": true
+    }
+  },
+  "findings": {
+    "experiment": {
+      "version": "0.2.0",
+      "input_sha256_base": "cfac8beca429db51cd52d8a2d1c83be8db858b8821beec709b428169562d39f6",
+      "input_sha256_run": "cfac8beca429db51cd52d8a2d1c83be8db858b8821beec709b428169562d39f6",
+      "input_sha256_match": true,
+      "seconds_base": 0.18259216693695635,
+      "seconds_run": 4.880899166999825,
+      "scenarios_blocks_tau1": {
+        "stable": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "replacement": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "copy": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "split_merge": [
+          2,
+          2,
+          4,
+          4,
+          2,
+          2
+        ],
+        "common_driver": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "open_system": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "interventions": [
+        {
+          "name": "baseline",
+          "analytic": 0.9999999999999998,
+          "final_mean": 0.9999734386011123
+        },
+        {
+          "name": "cut_internal",
+          "analytic": 0.18181818181818182,
+          "final_mean": 0.18181818181818182
+        },
+        {
+          "name": "cut_external",
+          "analytic": 0.0,
+          "final_mean": 0.0
+        }
+      ]
+    },
+    "extraction_comparison_holdout": {
+      "protocol_sha256": "22a3aeaaa9547f6420a3c5cabf077ca19942af32a082bf60702693ea09457899",
+      "seeds": 2,
+      "total_rows": 264,
+      "unique_conditions": 57,
+      "single_window_clean": {
+        "stable": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 0.0,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.75,
+            "link_without_handoffs_missed": 0.75,
+            "lookalike_false": 0.5
+          },
+          "markov@0.3": {
+            "adjusted_rand": 0.0123,
+            "boundary_merged": 0.0,
+            "groups_found": 0.1125,
+            "link_false": 0.0,
+            "link_missed": 0.7325,
+            "link_without_handoffs_missed": 0.7325,
+            "lookalike_false": 0.4995
+          },
+          "markov@1": {
+            "adjusted_rand": 0.9604,
+            "boundary_merged": 0.0001,
+            "groups_found": 1.0,
+            "link_false": 0.0003,
+            "link_missed": 0.0014,
+            "link_without_handoffs_missed": 0.0014,
+            "lookalike_false": 0.4972
+          },
+          "markov@3": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.4888
+          },
+          "markov@10": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.4888
+          },
+          "modularity": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.4888
+          },
+          "sbm": {
+            "adjusted_rand": 0.9807,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.4886
+          },
+          "one_group": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 1.0,
+            "groups_found": 0.0,
+            "link_false": 0.5,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5
+          }
+        },
+        "replacement": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 0.0,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.75,
+            "link_without_handoffs_missed": 0.7679,
+            "lookalike_false": 0.5
+          },
+          "markov@0.3": {
+            "adjusted_rand": 0.0103,
+            "boundary_merged": 0.0,
+            "groups_found": 0.09,
+            "link_false": 0.0,
+            "link_missed": 0.7361,
+            "link_without_handoffs_missed": 0.7546,
+            "lookalike_false": 0.5002
+          },
+          "markov@1": {
+            "adjusted_rand": 0.9528,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0008,
+            "link_without_handoffs_missed": 0.0722,
+            "lookalike_false": 0.5061
+          },
+          "markov@3": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0714,
+            "lookalike_false": 0.5037
+          },
+          "markov@10": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0714,
+            "lookalike_false": 0.5037
+          },
+          "modularity": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0714,
+            "lookalike_false": 0.5037
+          },
+          "sbm": {
+            "adjusted_rand": 0.9784,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0004,
+            "link_without_handoffs_missed": 0.0719,
+            "lookalike_false": 0.5053
+          },
+          "one_group": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 1.0,
+            "groups_found": 0.0,
+            "link_false": 0.5,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5
+          }
+        },
+        "copy": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 0.0,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.75,
+            "link_without_handoffs_missed": 0.75,
+            "lookalike_false": 0.5357
+          },
+          "markov@0.3": {
+            "adjusted_rand": 0.0115,
+            "boundary_merged": 0.0,
+            "groups_found": 0.1,
+            "link_false": 0.0,
+            "link_missed": 0.735,
+            "link_without_handoffs_missed": 0.735,
+            "lookalike_false": 0.5356
+          },
+          "markov@1": {
+            "adjusted_rand": 0.9488,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0008,
+            "link_without_handoffs_missed": 0.0008,
+            "lookalike_false": 0.5496
+          },
+          "markov@3": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5558
+          },
+          "markov@10": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5558
+          },
+          "modularity": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5558
+          },
+          "sbm": {
+            "adjusted_rand": 0.9753,
+            "boundary_merged": 0.0,
+            "groups_found": 0.9975,
+            "link_false": 0.0,
+            "link_missed": 0.0005,
+            "link_without_handoffs_missed": 0.0005,
+            "lookalike_false": 0.5553
+          },
+          "one_group": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 1.0,
+            "groups_found": 0.0,
+            "link_false": 0.5357,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5351
+          }
+        },
+        "split_merge": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0041,
+            "boundary_merged": 0.0,
+            "groups_found": 0.0112,
+            "link_false": 0.0,
+            "link_missed": 0.729,
+            "link_without_handoffs_missed": 0.729,
+            "lookalike_false": 0.5351
+          },
+          "markov@0.3": {
+            "adjusted_rand": 0.2173,
+            "boundary_merged": 0.0,
+            "groups_found": 0.3187,
+            "link_false": 0.0,
+            "link_missed": 0.6243,
+            "link_without_handoffs_missed": 0.6243,
+            "lookalike_false": 0.5133
+          },
+          "markov@1": {
+            "adjusted_rand": 0.9587,
+            "boundary_merged": 0.0017,
+            "groups_found": 1.0,
+            "link_false": 0.0088,
+            "link_missed": 0.0047,
+            "link_without_handoffs_missed": 0.0047,
+            "lookalike_false": 0.5415
+          },
+          "markov@3": {
+            "adjusted_rand": 0.9331,
+            "boundary_merged": 0.0266,
+            "groups_found": 1.0,
+            "link_false": 0.1071,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5199
+          },
+          "markov@10": {
+            "adjusted_rand": 0.8465,
+            "boundary_merged": 0.0796,
+            "groups_found": 1.0,
+            "link_false": 0.2519,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5207
+          },
+          "modularity": {
+            "adjusted_rand": 0.9581,
+            "boundary_merged": 0.017,
+            "groups_found": 1.0,
+            "link_false": 0.0672,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.523
+          },
+          "sbm": {
+            "adjusted_rand": 0.8719,
+            "boundary_merged": 0.0044,
+            "groups_found": 0.9175,
+            "link_false": 0.0155,
+            "link_missed": 0.0106,
+            "link_without_handoffs_missed": 0.0106,
+            "lookalike_false": 0.5212
+          },
+          "one_group": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 1.0,
+            "groups_found": 0.0,
+            "link_false": 0.5357,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5491
+          }
+        },
+        "common_cause": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.875,
+            "link_without_handoffs_missed": 0.875,
+            "lookalike_false": 0.0
+          },
+          "markov@0.3": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 0.02,
+            "link_false": 0.0,
+            "link_missed": 0.8737,
+            "link_without_handoffs_missed": 0.8737,
+            "lookalike_false": 0.0
+          },
+          "markov@1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 0.7063,
+            "link_false": 0.0,
+            "link_missed": 0.7657,
+            "link_without_handoffs_missed": 0.7657,
+            "lookalike_false": 0.0
+          },
+          "markov@3": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.4108,
+            "link_without_handoffs_missed": 0.4108,
+            "lookalike_false": 0.0
+          },
+          "markov@10": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.1257,
+            "link_without_handoffs_missed": 0.1257,
+            "lookalike_false": 0.0
+          },
+          "modularity": {
+            "adjusted_rand": 0.0587,
+            "boundary_merged": null,
+            "groups_found": 0.9413,
+            "link_false": 0.0,
+            "link_missed": 0.0392,
+            "link_without_handoffs_missed": 0.0392,
+            "lookalike_false": 0.0
+          },
+          "sbm": {
+            "adjusted_rand": 0.955,
+            "boundary_merged": null,
+            "groups_found": 0.0175,
+            "link_false": 0.0,
+            "link_missed": 0.0013,
+            "link_without_handoffs_missed": 0.0013,
+            "lookalike_false": 0.0
+          },
+          "one_group": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": null,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.0
+          }
+        },
+        "open_system": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 0.0,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.75,
+            "link_without_handoffs_missed": 0.75,
+            "lookalike_false": 0.5
+          },
+          "markov@0.3": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 0.0,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.75,
+            "link_without_handoffs_missed": 0.75,
+            "lookalike_false": 0.5
+          },
+          "markov@1": {
+            "adjusted_rand": -0.0209,
+            "boundary_merged": 0.0191,
+            "groups_found": 0.2662,
+            "link_false": 0.1263,
+            "link_missed": 0.7483,
+            "link_without_handoffs_missed": 0.7483,
+            "lookalike_false": 0.5
+          },
+          "markov@3": {
+            "adjusted_rand": -0.164,
+            "boundary_merged": 0.1982,
+            "groups_found": 1.0,
+            "link_false": 0.4829,
+            "link_missed": 0.5696,
+            "link_without_handoffs_missed": 0.5696,
+            "lookalike_false": 0.5024
+          },
+          "markov@10": {
+            "adjusted_rand": -0.1321,
+            "boundary_merged": 0.3541,
+            "groups_found": 1.0,
+            "link_false": 0.4972,
+            "link_missed": 0.2099,
+            "link_without_handoffs_missed": 0.2099,
+            "lookalike_false": 0.5011
+          },
+          "modularity": {
+            "adjusted_rand": -0.0969,
+            "boundary_merged": 0.6107,
+            "groups_found": 0.8063,
+            "link_false": 0.4999,
+            "link_missed": 0.0251,
+            "link_without_handoffs_missed": 0.0251,
+            "lookalike_false": 0.5009
+          },
+          "sbm": {
+            "adjusted_rand": 0.0582,
+            "boundary_merged": 0.9304,
+            "groups_found": 0.0813,
+            "link_false": 0.4987,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.4991
+          },
+          "one_group": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 1.0,
+            "groups_found": 0.0,
+            "link_false": 0.5,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5
+          }
+        },
+        "bipartite_roles": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 0.0,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.75,
+            "link_without_handoffs_missed": 0.75,
+            "lookalike_false": 0.5
+          },
+          "markov@0.3": {
+            "adjusted_rand": -0.0004,
+            "boundary_merged": 0.0004,
+            "groups_found": 0.0063,
+            "link_false": 0.003,
+            "link_missed": 0.75,
+            "link_without_handoffs_missed": 0.75,
+            "lookalike_false": 0.5
+          },
+          "markov@1": {
+            "adjusted_rand": -0.1922,
+            "boundary_merged": 0.1741,
+            "groups_found": 0.9962,
+            "link_false": 0.4816,
+            "link_missed": 0.6558,
+            "link_without_handoffs_missed": 0.6558,
+            "lookalike_false": 0.5
+          },
+          "markov@3": {
+            "adjusted_rand": -0.2278,
+            "boundary_merged": 0.2549,
+            "groups_found": 1.0,
+            "link_false": 0.4983,
+            "link_missed": 0.51,
+            "link_without_handoffs_missed": 0.51,
+            "lookalike_false": 0.5001
+          },
+          "markov@10": {
+            "adjusted_rand": -0.1447,
+            "boundary_merged": 0.4111,
+            "groups_found": 1.0,
+            "link_false": 0.499,
+            "link_missed": 0.1552,
+            "link_without_handoffs_missed": 0.1552,
+            "lookalike_false": 0.4973
+          },
+          "modularity": {
+            "adjusted_rand": -0.1774,
+            "boundary_merged": 0.4448,
+            "groups_found": 1.0,
+            "link_false": 0.5,
+            "link_missed": 0.1358,
+            "link_without_handoffs_missed": 0.1358,
+            "lookalike_false": 0.5001
+          },
+          "sbm": {
+            "adjusted_rand": 0.9905,
+            "boundary_merged": 0.0001,
+            "groups_found": 0.9975,
+            "link_false": 0.0007,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5002
+          },
+          "one_group": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 1.0,
+            "groups_found": 0.0,
+            "link_false": 0.5,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5
+          }
+        },
+        "brief_contact": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 0.0,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.75,
+            "link_without_handoffs_missed": 0.75,
+            "lookalike_false": 0.5
+          },
+          "markov@0.3": {
+            "adjusted_rand": 0.0185,
+            "boundary_merged": 0.0,
+            "groups_found": 0.1688,
+            "link_false": 0.0,
+            "link_missed": 0.724,
+            "link_without_handoffs_missed": 0.724,
+            "lookalike_false": 0.4996
+          },
+          "markov@1": {
+            "adjusted_rand": 0.9023,
+            "boundary_merged": 0.0045,
+            "groups_found": 1.0,
+            "link_false": 0.0371,
+            "link_missed": 0.0028,
+            "link_without_handoffs_missed": 0.0028,
+            "lookalike_false": 0.5056
+          },
+          "markov@3": {
+            "adjusted_rand": 0.9893,
+            "boundary_merged": 0.001,
+            "groups_found": 1.0,
+            "link_false": 0.0087,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5053
+          },
+          "markov@10": {
+            "adjusted_rand": 0.9974,
+            "boundary_merged": 0.001,
+            "groups_found": 1.0,
+            "link_false": 0.0052,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5048
+          },
+          "modularity": {
+            "adjusted_rand": 0.9754,
+            "boundary_merged": 0.0032,
+            "groups_found": 1.0,
+            "link_false": 0.0255,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5049
+          },
+          "sbm": {
+            "adjusted_rand": 0.9226,
+            "boundary_merged": 0.0,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.0025,
+            "link_without_handoffs_missed": 0.0025,
+            "lookalike_false": 0.5123
+          },
+          "one_group": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": 1.0,
+            "groups_found": 0.0,
+            "link_false": 0.5,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.5
+          }
+        },
+        "no_structure": {
+          "markov@0.1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.875,
+            "link_without_handoffs_missed": 0.875,
+            "lookalike_false": 0.0
+          },
+          "markov@0.3": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 0.0025,
+            "link_false": 0.0,
+            "link_missed": 0.8749,
+            "link_without_handoffs_missed": 0.8749,
+            "lookalike_false": 0.0
+          },
+          "markov@1": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 0.7438,
+            "link_false": 0.0,
+            "link_missed": 0.7965,
+            "link_without_handoffs_missed": 0.7965,
+            "lookalike_false": 0.0
+          },
+          "markov@3": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.4535,
+            "link_without_handoffs_missed": 0.4535,
+            "lookalike_false": 0.0
+          },
+          "markov@10": {
+            "adjusted_rand": 0.0,
+            "boundary_merged": null,
+            "groups_found": 1.0,
+            "link_false": 0.0,
+            "link_missed": 0.1313,
+            "link_without_handoffs_missed": 0.1313,
+            "lookalike_false": 0.0
+          },
+          "modularity": {
+            "adjusted_rand": 0.0187,
+            "boundary_merged": null,
+            "groups_found": 0.9812,
+            "link_false": 0.0,
+            "link_missed": 0.0426,
+            "link_without_handoffs_missed": 0.0426,
+            "lookalike_false": 0.0
+          },
+          "sbm": {
+            "adjusted_rand": 0.9812,
+            "boundary_merged": null,
+            "groups_found": 0.0163,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.0
+          },
+          "one_group": {
+            "adjusted_rand": 1.0,
+            "boundary_merged": null,
+            "groups_found": 0.0,
+            "link_false": 0.0,
+            "link_missed": 0.0,
+            "link_without_handoffs_missed": 0.0,
+            "lookalike_false": 0.0
+          }
+        }
+      },
+      "no_structure_groups_found": {
+        "markov@0.1": {
+          "one_window_groups_found": 0.0,
+          "six_windows_groups_found": null
+        },
+        "markov@0.3": {
+          "one_window_groups_found": 0.0025,
+          "six_windows_groups_found": null
+        },
+        "markov@1": {
+          "one_window_groups_found": 0.7438,
+          "six_windows_groups_found": 0.0
+        },
+        "markov@3": {
+          "one_window_groups_found": 1.0,
+          "six_windows_groups_found": null
+        },
+        "markov@10": {
+          "one_window_groups_found": 1.0,
+          "six_windows_groups_found": null
+        },
+        "modularity": {
+          "one_window_groups_found": 0.9812,
+          "six_windows_groups_found": 0.01
+        },
+        "sbm": {
+          "one_window_groups_found": 0.0163,
+          "six_windows_groups_found": 0.0
+        },
+        "one_group": {
+          "one_window_groups_found": 0.0,
+          "six_windows_groups_found": 0.0
+        }
+      },
+      "verdicts_six_windows": {
+        "stable": {
+          "markov@1": {
+            "candidate": 1.0,
+            "unresolved": 0.0,
+            "rejected": 0.0
+          },
+          "modularity": {
+            "candidate": 1.0,
+            "unresolved": 0.0,
+            "rejected": 0.0
+          },
+          "sbm": {
+            "candidate": 0.47,
+            "unresolved": 0.53,
+            "rejected": 0.0
+          }
+        },
+        "common_cause": {
+          "markov@1": {
+            "candidate": 0.34,
+            "unresolved": 0.0,
+            "rejected": 0.66
+          },
+          "modularity": {
+            "candidate": 0.2,
+            "unresolved": 0.74,
+            "rejected": 0.06
+          },
+          "sbm": {
+            "candidate": 0.32,
+            "unresolved": 0.68,
+            "rejected": 0.0
+          }
+        },
+        "open_system": {
+          "markov@1": {
+            "candidate": 0.39,
+            "unresolved": 0.0,
+            "rejected": 0.61
+          },
+          "modularity": {
+            "candidate": 0.98,
+            "unresolved": 0.02,
+            "rejected": 0.0
+          },
+          "sbm": {
+            "candidate": 0.41,
+            "unresolved": 0.54,
+            "rejected": 0.05
+          }
+        },
+        "bipartite_roles": {
+          "markov@1": {
+            "candidate": 0.02,
+            "unresolved": 0.96,
+            "rejected": 0.02
+          },
+          "modularity": {
+            "candidate": 0.0,
+            "unresolved": 0.59,
+            "rejected": 0.41
+          },
+          "sbm": {
+            "candidate": 0.49,
+            "unresolved": 0.51,
+            "rejected": 0.0
+          }
+        },
+        "brief_contact": {
+          "markov@1": {
+            "candidate": 0.97,
+            "unresolved": 0.03,
+            "rejected": 0.0
+          },
+          "modularity": {
+            "candidate": 1.0,
+            "unresolved": 0.0,
+            "rejected": 0.0
+          },
+          "sbm": {
+            "candidate": 0.15,
+            "unresolved": 0.85,
+            "rejected": 0.0
+          }
+        },
+        "no_structure": {
+          "markov@1": {
+            "candidate": 0.04,
+            "unresolved": 0.0,
+            "rejected": 0.96
+          },
+          "modularity": {
+            "candidate": 0.16,
+            "unresolved": 0.84,
+            "rejected": 0.0
+          },
+          "sbm": {
+            "candidate": 0.41,
+            "unresolved": 0.59,
+            "rejected": 0.0
+          }
+        }
+      },
+      "cost_baseline": {
+        "machine": "macOS-26.4-arm64-arm-64bit",
+        "processor": "arm64",
+        "python": "3.12.11",
+        "nodes": 8,
+        "partitions": 4140,
+        "markov": {
+          "median_ms": 0.435,
+          "peak_kib": 100
+        },
+        "modularity": {
+          "median_ms": 0.346,
+          "peak_kib": 100
+        },
+        "sbm": {
+          "median_ms": 1.665,
+          "peak_kib": 965
+        }
+      },
+      "cost_reverified": {
+        "machine": "macOS-26.4-arm64-arm-64bit",
+        "processor": "arm64",
+        "python": "3.12.11",
+        "nodes": 8,
+        "partitions": 4140,
+        "markov": {
+          "median_ms": 0.896,
+          "peak_kib": 100
+        },
+        "modularity": {
+          "median_ms": 0.836,
+          "peak_kib": 100
+        },
+        "sbm": {
+          "median_ms": 1.626,
+          "peak_kib": 965
+        }
+      }
+    },
+    "causal_holdout_8_systems": {
+      "protocol": "1.0.0",
+      "studies_per_cell": 100,
+      "systems": {
+        "common_cause": {
+          "truth": "supplied_from_outside",
+          "cells": [
+            {
+              "reps": 10,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 0,
+              "unresolved": 99,
+              "unresolved_rate": 0.99,
+              "other_wrong": 1,
+              "verdicts": {
+                "unresolved": 99,
+                "invalid_control": 1
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 100,
+                "b_predicts_a": 100
+              }
+            },
+            {
+              "reps": 10,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 0,
+              "unresolved": 100,
+              "unresolved_rate": 1.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 100
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 100,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 17,
+              "unresolved": 83,
+              "unresolved_rate": 0.83,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 83,
+                "supplied_from_outside": 17
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 100,
+                "b_predicts_a": 100
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 16,
+              "unresolved": 84,
+              "unresolved_rate": 0.84,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 84,
+                "supplied_from_outside": 16
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 100,
+                "b_predicts_a": 0
+              }
+            }
+          ]
+        },
+        "confounded_mutual": {
+          "truth": "mutual",
+          "cells": [
+            {
+              "reps": 10,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 0,
+              "unresolved": 100,
+              "unresolved_rate": 1.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 100
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 100,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 10,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 0,
+              "unresolved": 100,
+              "unresolved_rate": 1.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 100
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 100,
+                "b_predicts_a": 98
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 46,
+              "unresolved": 54,
+              "unresolved_rate": 0.54,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 54,
+                "mutual": 46
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 100,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 0,
+              "unresolved": 100,
+              "unresolved_rate": 1.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 100
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 100,
+                "b_predicts_a": 100
+              }
+            }
+          ]
+        },
+        "mutual": {
+          "truth": "mutual",
+          "cells": [
+            {
+              "reps": 10,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "mutual": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 82,
+                "b_predicts_a": 68
+              }
+            },
+            {
+              "reps": 10,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 0,
+              "unresolved": 100,
+              "unresolved_rate": 1.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 86,
+                "b_predicts_a": 89
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "mutual": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 98,
+                "b_predicts_a": 96
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 38,
+              "unresolved": 62,
+              "unresolved_rate": 0.62,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 62,
+                "mutual": 38
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 98,
+                "b_predicts_a": 100
+              }
+            }
+          ]
+        },
+        "one_way": {
+          "truth": "one_way",
+          "cells": [
+            {
+              "reps": 10,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "one_way": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 77,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 10,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 2,
+              "unresolved": 98,
+              "unresolved_rate": 0.98,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 98,
+                "one_way": 2
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 86,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "one_way": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 98,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 96,
+              "unresolved": 4,
+              "unresolved_rate": 0.04,
+              "other_wrong": 0,
+              "verdicts": {
+                "one_way": 96,
+                "unresolved": 4
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 99,
+                "b_predicts_a": 0
+              }
+            }
+          ]
+        },
+        "open_mutual": {
+          "truth": "mutual_and_supplied",
+          "cells": [
+            {
+              "reps": 10,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "mutual_and_supplied": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 53,
+                "b_predicts_a": 56
+              }
+            },
+            {
+              "reps": 10,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 91,
+              "unresolved": 9,
+              "unresolved_rate": 0.09,
+              "other_wrong": 0,
+              "verdicts": {
+                "mutual_and_supplied": 91,
+                "unresolved": 9
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 61,
+                "b_predicts_a": 62
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "mutual_and_supplied": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 83,
+                "b_predicts_a": 79
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "mutual_and_supplied": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 82,
+                "b_predicts_a": 84
+              }
+            }
+          ]
+        },
+        "resident": {
+          "truth": "resident",
+          "cells": [
+            {
+              "reps": 10,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 75,
+              "unresolved": 25,
+              "unresolved_rate": 0.25,
+              "other_wrong": 0,
+              "verdicts": {
+                "resident": 75,
+                "unresolved": 25
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 2,
+                "b_predicts_a": 6
+              }
+            },
+            {
+              "reps": 10,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 0,
+              "unresolved": 100,
+              "unresolved_rate": 1.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 100
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 6,
+                "b_predicts_a": 3
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "resident": 100
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 0,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 15,
+              "unresolved": 85,
+              "unresolved_rate": 0.85,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 85,
+                "resident": 15
+              },
+              "observational": {
+                "dense": 100,
+                "a_predicts_b": 0,
+                "b_predicts_a": 0
+              }
+            }
+          ]
+        },
+        "starved_mutual": {
+          "truth": "not_held",
+          "cells": [
+            {
+              "reps": 10,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "not_held": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 0,
+                "b_predicts_a": 1
+              }
+            },
+            {
+              "reps": 10,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "not_held": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 5,
+                "b_predicts_a": 2
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "not_held": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 0,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "not_held": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 0,
+                "b_predicts_a": 0
+              }
+            }
+          ]
+        },
+        "supplied": {
+          "truth": "supplied_from_outside",
+          "cells": [
+            {
+              "reps": 10,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "supplied_from_outside": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 0,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 10,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 2,
+              "unresolved": 98,
+              "unresolved_rate": 0.98,
+              "other_wrong": 0,
+              "verdicts": {
+                "unresolved": 98,
+                "supplied_from_outside": 2
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 0,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.01,
+              "total": 100,
+              "correct": 100,
+              "unresolved": 0,
+              "unresolved_rate": 0.0,
+              "other_wrong": 0,
+              "verdicts": {
+                "supplied_from_outside": 100
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 0,
+                "b_predicts_a": 0
+              }
+            },
+            {
+              "reps": 40,
+              "noise": 0.03,
+              "total": 100,
+              "correct": 97,
+              "unresolved": 3,
+              "unresolved_rate": 0.03,
+              "other_wrong": 0,
+              "verdicts": {
+                "supplied_from_outside": 97,
+                "unresolved": 3
+              },
+              "observational": {
+                "dense": 0,
+                "a_predicts_b": 0,
+                "b_predicts_a": 0
+              }
+            }
+          ]
+        }
+      },
+      "toy": [
+        {
+          "cut": "all of the link",
+          "removed": 0.45,
+          "rest": 0.18181818181818182
+        },
+        {
+          "cut": "all of the input",
+          "removed": 0.1,
+          "rest": 0.0
+        },
+        {
+          "cut": "0.1 taken from the link, as a fixed amount",
+          "removed": 0.1,
+          "rest": 0.0
+        },
+        {
+          "cut": "0.1 taken from the link, as a weaker link",
+          "removed": 0.1,
+          "rest": 0.4999999999999999
+        },
+        {
+          "cut": "0.05 of the link, as a fixed amount",
+          "removed": 0.05,
+          "rest": 0.4999999999999999
+        },
+        {
+          "cut": "0.05 of the input",
+          "removed": 0.05,
+          "rest": 0.4999999999999999
+        }
+      ],
+      "recovery_sample": {
+        "0.0": 1.0,
+        "0.5": 1.0,
+        "0.7": 1.0,
+        "0.75": 0.25,
+        "0.8": 0.0,
+        "0.95": 0.0
+      }
+    },
+    "inc_models": {
+      "inc_revision": "1bb368dc35827133cf42f7e4191f41cbfc754b1f",
+      "replacement_example": {
+        "roundtrip_ok": true,
+        "broken_laws": [],
+        "carrier_size": 72,
+        "group_elements": 12,
+        "group_bisim_classes": 1,
+        "obs_elements": 48,
+        "obs_bisim_classes": 1,
+        "non_unit_resonance_modes": 10,
+        "congruence_failure_positions": [
+          1,
+          2,
+          3
+        ],
+        "respects": false,
+        "saturated_congruence_failure_positions": [],
+        "saturated_non_unit_modes": 1728
+      },
+      "twins_cases": {
+        "twins_base": {
+          "broken_laws": [],
+          "bisimilar_x_x2": true,
+          "respects": true,
+          "congruence_failure_positions": []
+        },
+        "pos1_x_y_z": {
+          "broken_laws": [],
+          "bisimilar_x_x2": true,
+          "respects": false,
+          "congruence_failure_positions": [
+            1
+          ]
+        },
+        "pos2_y_x_z": {
+          "broken_laws": [],
+          "bisimilar_x_x2": true,
+          "respects": false,
+          "congruence_failure_positions": [
+            2
+          ]
+        },
+        "pos3_y_z_x": {
+          "broken_laws": [],
+          "bisimilar_x_x2": true,
+          "respects": true,
+          "congruence_failure_positions": [
+            3
+          ]
+        },
+        "both_x_x2_y_z": {
+          "broken_laws": [],
+          "bisimilar_x_x2": true,
+          "respects": true,
+          "congruence_failure_positions": []
+        }
+      },
+      "c3_default_resonance_64": {
+        "total": 64,
+        "congruent": 6,
+        "matches_twinless": 64
+      },
+      "b3_size_3_vs_4": {
+        "bisimilar_uncounted": true,
+        "equal_counted": false
+      },
+      "r2_split_merge": {
+        "split_mode_count": 2,
+        "split_has_glue_selection": false,
+        "merge_glue_selection": "('group', 2, 0)"
+      }
+    },
+    "physics_models": {
+      "K_B": 1.380649e-23,
+      "L1_landauer_random_bit_300K_J": 2.870978885078724e-21,
+      "L1_deterministic_bit_300K_J": -0.0,
+      "L1_biased_90_10_300K_J": 1.3464764463897887e-21,
+      "L2_feedback_1bit_300K_J": 2.870978885078724e-21,
+      "L2_feedback_1nat_300K_J": 4.141947e-21,
+      "L2_1nat_over_1bit_ratio": 1.4426950408889634,
+      "D1_chain_I_S_Y_nats": 0.36806420716849675,
+      "D1_chain_I_S_Z_nats": 0.12009026342852458,
+      "D2_leak_I_S_Y_nats": 0.0,
+      "D2_leak_I_S_Z_nats": 0.6931471805599453,
+      "D3_plug_in_bias_n50_min": 0.09767140358412485,
+      "D3_plug_in_bias_n50_max": 0.31169376366906487,
+      "D3_plug_in_bias_n20000_max": 0.0008430948322142306,
+      "D4_shared_drift_I_R1_R2_nats": 0.6931471805599453,
+      "D4_shared_drift_I_B_R12_nats": 0.0,
+      "F1_fisher_length": 0.48038150602470125,
+      "F1_excess_work_tau_1ms_J": 9.570339546202605e-25,
+      "F1_excess_work_tau_10ms_J": 9.570339546202608e-24,
+      "F1_tau_ratio": 10.000000000000004,
+      "F1_bound_J": 9.558221622724394e-25,
+      "F1_work_over_bound": 1.0012678010571967,
+      "F2_excess_work_dur_10s_J": 9.570339546202606e-26,
+      "F2_duration_ratio": 9.999999999999998
+    },
+    "rdf_shacl": {
+      "hypothesis_triples": 3380,
+      "hypothesis_records": 710,
+      "shacl_conforms": true,
+      "negative_controls": 3,
+      "lineage_sameAs": false,
+      "transition_query_delta": "1.0",
+      "limits": "bounded RDF/SHACL; not OWL consistency, empirical truth or BFO/Inc conformance"
+    },
+    "viewer_dom_shim": {
+      "ui_states_checked": 720,
+      "widths": [
+        320,
+        736
+      ],
+      "checks": "scenario/scale/time/layout; finite geometry; 8 observations; layout-invariant result",
+      "limitation": "DOM shim only; no browser layout or pixel inspection"
+    },
+    "market_study": {
+      "policies": [
+        {
+          "policy": "directory_once",
+          "assigned_jobs": 3,
+          "net_value_points": 37
+        },
+        {
+          "policy": "fresh_once",
+          "assigned_jobs": 3,
+          "net_value_points": 37
+        },
+        {
+          "policy": "fresh_fifo",
+          "assigned_jobs": 7,
+          "net_value_points": 89
+        },
+        {
+          "policy": "optimized",
+          "assigned_jobs": 9,
+          "net_value_points": 167
+        },
+        {
+          "policy": "ripo_hard_boundary",
+          "assigned_jobs": 9,
+          "net_value_points": 167
+        }
+      ],
+      "snapshot": {
+        "date_jst": "2026-10-31",
+        "sampled_nodes": 5,
+        "logical_cpu_installed": 50,
+        "installed_ram_GiB": 112.0,
+        "noncontemporaneous_idle_core_equivalent": 31.465,
+        "data_volumes_at_least_90pct": 3,
+        "qualified_offered_capacity": null,
+        "real_job_improvement": null,
+        "limitations": [
+          "short samples at different times; not a fleet utilization average",
+          "GPU, power, offered schedule, accepted job outcomes missing",
+          "CPU idle does not qualify memory, GPU, storage or network availability"
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "All extraction, causal, Inc, and physics results are from synthetic fixtures or finite toy models, not real-world empirical data or living systems.",
+    "Wall-clock timings (especially pip install, import_all=13.49s, unittest=349.856s, and comparison cost median_ms) were collected under heavy host CPU load (~134–269).",
+    "Lean was NOT run for Inc; inc_models.py re-implements definitions read at Inc revision 1bb368dc35827133cf42f7e4191f41cbfc754b1f.",
+    "test_viewer.cjs is a DOM shim check across 720 states, not browser visual/pixel QA.",
+    "scripts/validate_rdf.py checks bounded RDF/SHACL conformance with inference='none', not OWL DL consistency, empirical truth, or BFO/CCO/Inc equivalence.",
+    "Python 3.12.11 was used with --only-binary=:all: against requirements.txt; six transitive packages drifted slightly from requirements.lock.txt while all direct pins matched.",
+    "Committed results/* files were intentionally preserved untouched; all re-execution ran in /Volumes/Extreme SSD/261201-development/scratch/ripo-reverify-run."
+  ]
+}
